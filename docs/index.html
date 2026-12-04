@@ -440,6 +440,10 @@ button.list-row:active { background: var(--fill); }
 .gchips { display: flex; gap: 6px; flex-wrap: wrap; }
 .gchips .chip { padding: 6px 12px; box-shadow: none; border-color: transparent; background: var(--fill); }
 .gchips .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.bw-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bw-line label { font-size: 14px; font-weight: 700; }
+.bw-line input { width: 84px; height: 38px; border-radius: 12px; border: 2px solid var(--accent); background: var(--surface); text-align: center; font-family: var(--num); font-size: 17px; font-weight: 800; }
+.bw-line small { font-size: 12px; color: var(--muted); }
 
 /* ============ motion ============ */
 /* Keyframes only describe where things come from; the resting state is always the normal style, so with motion off nothing stays hidden. */
@@ -1053,7 +1057,7 @@ var BOOT = window.__BOOT || null;
 var SEED = {"v":2,"unit":"lb","formula":"epley","set":{"rest":120,"warmRest":60,"sound":true,"askRpe":true},"plates":{"lb":{"5":true,"10":true,"25":true,"35":true,"45":true,"55":false,"2.5":true},"kg":{"5":true,"10":true,"15":true,"20":true,"25":true,"2.5":true,"1.25":true}},"ex":{"bench":{"id":"bench","name":"Жим штанги лёжа","kind":"barbell","stepLb":5,"stepKg":2.5,"iso":false,"elbow":false,"mus":{"chest":1,"triceps":0.5},"note":"Жми в раме со страховочными упорами на 2–3 см ниже груди или со страховщиком.","load":{"type":"bar","base":45}},"incline":{"id":"incline","name":"Наклонный жим в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":false,"elbow":false,"mus":{"chest":1,"triceps":0.5},"note":"","load":{"type":"none","base":0}},"tricext":{"id":"tricext","name":"Разгибания из-за головы (канат)","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":true,"mus":{"triceps":1},"note":"31.10 при 100 lb щёлкал локоть без боли почти в растянутой точке. После 14.11 вернуть с 60–70 lb, опускать за 3 с, останавливаться чуть выше точки щелчка.","load":{"type":"none","base":0}},"pushdown":{"id":"pushdown","name":"Разгибания вниз (прямая рукоять)","kind":"cable","stepLb":10,"stepKg":5,"iso":true,"elbow":true,"mus":{"triceps":1},"note":"До 14.11 стоит вместо разгибаний из-за головы.","load":{"type":"none","base":0}},"preacher":{"id":"preacher","name":"Сгибания в тренажёре Скотта","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":true,"mus":{"biceps":1},"note":"Сиденье 4.","load":{"type":"none","base":0}},"hammer":{"id":"hammer","name":"Молотковые сгибания","kind":"dumbbell","stepLb":5,"stepKg":2,"iso":true,"elbow":true,"mus":{"biceps":1,"forearms":0.5},"note":"Без отказа: нагрузка на локти.","load":{"type":"none","base":0}},"lateral":{"id":"lateral","name":"Подъёмы в стороны на блоке","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"side":1},"note":"","load":{"type":"none","base":0}},"pulldown":{"id":"pulldown","name":"Верхняя тяга","kind":"machine","stepLb":10,"stepKg":5,"iso":false,"elbow":false,"mus":{"back":1,"biceps":0.5},"note":"","load":{"type":"none","base":0}},"isorow":{"id":"isorow","name":"Горизонтальная тяга Iso-Lateral","kind":"machine","stepLb":5,"stepKg":2.5,"iso":false,"elbow":false,"mus":{"back":1,"biceps":0.5,"rear":0.5},"note":"","load":{"type":"plates","base":0}},"revfly":{"id":"revfly","name":"Обратные разведения","kind":"machine","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"rear":1},"note":"Рукояти назад, грудью к спинке.","load":{"type":"none","base":0}},"pecdeck":{"id":"pecdeck","name":"Сведения в тренажёре (пек-дек)","kind":"machine","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"chest":1},"note":"Рукояти вперёд, середина груди. Пауза 1 с в сведении.","load":{"type":"none","base":0}},"revcurl":{"id":"revcurl","name":"Обратные сгибания со штангой","kind":"barbell","stepLb":5,"stepKg":2.5,"iso":true,"elbow":true,"mus":{"forearms":1,"biceps":0.5},"note":"Без отказа: нагрузка на локти.","load":{"type":"bar","base":45}},"grip":{"id":"grip","name":"Эспандер Iron Grip","kind":"grip","stepLb":0,"stepKg":0,"iso":true,"elbow":true,"mus":{"forearms":1},"note":"RPE ≤ 9.","load":{"type":"none","base":0}},"crunch":{"id":"crunch","name":"Скручивания на блоке","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"abs":1},"note":"По желанию. Если стоять на коленях нельзя, пропусти.","load":{"type":"none","base":0}},"legext":{"id":"legext","name":"Разгибания ног в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":false,"mus":{"quads":1},"note":"","load":{"type":"none","base":0}},"calf":{"id":"calf","name":"Икры в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":false,"mus":{"calves":1},"note":"","load":{"type":"none","base":0}}},"days":[{"id":"A","name":"Грудь","items":[{"ex":"bench","scheme":"topback","top":{"lo":3,"hi":5,"rpeLo":8,"rpeHi":8.5,"startW":215,"rest":180},"sets":3,"lo":6,"hi":8,"rpeLo":8,"rpeHi":9,"rest":150,"backPct":0.9,"warm":5},{"ex":"incline","sets":3,"lo":8,"hi":10,"rpeLo":8,"rpeHi":9,"rest":150,"warm":2},{"ex":"pushdown","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"startW":130,"warm":1},{"ex":"preacher","sets":3,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"warm":1},{"ex":"hammer","sets":3,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":105,"warm":0},{"ex":"lateral","sets":3,"lo":12,"hi":20,"rpeLo":8,"rpeHi":9,"rest":75,"last10":true,"warm":1},{"ex":"legext","sets":2,"lo":12,"hi":20,"rpeLo":7,"rpeHi":8,"rest":45,"group":"1"},{"ex":"calf","sets":2,"lo":12,"hi":20,"rpeLo":7,"rpeHi":8,"rest":90,"group":"1"}]},{"id":"B","name":"Спина","items":[{"ex":"pulldown","sets":4,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":150,"warm":3},{"ex":"isorow","sets":4,"lo":10,"hi":12,"rpeLo":8,"rpeHi":9,"rest":150,"warm":1},{"ex":"pushdown","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"startW":130,"warm":2},{"ex":"revfly","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":90,"last10":true,"startW":105,"warm":1},{"ex":"lateral","sets":3,"lo":15,"hi":20,"rpeLo":8,"rpeHi":9,"rest":75,"last10":true,"warm":0},{"ex":"grip","sets":3,"lo":15,"hi":15,"rpeLo":8,"rpeHi":9,"rest":60,"startW":84,"warm":1},{"ex":"crunch","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":8,"rest":60,"optional":true,"warm":1}]},{"id":"C","name":"Фулл бади","items":[{"ex":"bench","sets":3,"lo":10,"hi":12,"rpeLo":7.5,"rpeHi":8,"rest":150,"warm":3},{"ex":"isorow","sets":3,"lo":10,"hi":12,"rpeLo":8,"rpeHi":8,"rest":120,"warm":2},{"ex":"pulldown","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":8,"rest":120,"warm":1},{"ex":"pecdeck","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":45,"group":"1","warm":1},{"ex":"revfly","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"group":"1","warm":1},{"ex":"lateral","sets":3,"lo":15,"hi":20,"rpeLo":8,"rpeHi":9,"rest":45,"last10":true,"group":"2","warm":1},{"ex":"preacher","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"group":"2","warm":1},{"ex":"revcurl","sets":2,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":90,"warm":1}]}],"order":["A","B","C"],"workouts":[],"active":null,"timer":null,"body":[],"food":{"items":[{"id":"f1","name":"Овсянка","kcal":113,"p":4,"f":2,"c":20,"fib":3},{"id":"f2","name":"Протеин","kcal":120,"p":24,"f":2,"c":3,"fib":1},{"id":"f3","name":"Салат без соуса","kcal":100,"p":16,"f":2,"c":2,"fib":2},{"id":"f4","name":"Омлет","kcal":160,"p":11,"f":8,"c":11,"fib":1},{"id":"f5","name":"Клюква сушёная 40 г","kcal":130,"p":0,"f":10,"c":6,"fib":3},{"id":"f6","name":"Томатный сок","kcal":0,"p":0,"f":0,"c":0,"fib":0},{"id":"f7","name":"Молоко","kcal":150,"p":8,"f":8,"c":13,"fib":0},{"id":"f8","name":"Банан","kcal":100,"p":1,"f":0,"c":27,"fib":3},{"id":"f9","name":"Яйцо куриное","kcal":70,"p":6,"f":5,"c":1,"fib":0},{"id":"f10","name":"Пиво","kcal":200,"p":0,"f":0,"c":0,"fib":0},{"id":"f11","name":"Фасоль, банка","kcal":455,"p":24,"f":5,"c":80,"fib":28},{"id":"f12","name":"Чипотл","kcal":650,"p":75,"f":17,"c":48,"fib":13},{"id":"f13","name":"Тунец, банка","kcal":165,"p":39,"f":1,"c":0,"fib":0},{"id":"f14","name":"Пиво 0","kcal":0,"p":0,"f":0,"c":0,"fib":0},{"id":"f15","name":"Йогурт греческий","kcal":90,"p":15,"f":0,"c":0,"fib":0},{"id":"f16","name":"Йогурт жидкий","kcal":120,"p":23,"f":2,"c":5,"fib":0},{"id":"f17","name":"Брискет 1/2","kcal":665,"p":105,"f":28,"c":6,"fib":0},{"id":"f18","name":"Колбаска","kcal":100,"p":10,"f":7,"c":0,"fib":0},{"id":"f19","name":"Протеиновый батончик","kcal":150,"p":28,"f":2,"c":11,"fib":2},{"id":"f20","name":"Ono Hawaiian","kcal":750,"p":56,"f":21,"c":83,"fib":3},{"id":"f21","name":"Milk shake бол.","kcal":250,"p":35,"f":3,"c":5,"fib":1},{"id":"f22","name":"Пиво Coors Light","kcal":100,"p":0,"f":0,"c":0,"fib":0},{"id":"f23","name":"Panda Express","kcal":720,"p":72,"f":29,"c":40,"fib":9},{"id":"f24","name":"5 перцев","kcal":35,"p":1,"f":0,"c":7,"fib":3},{"id":"f25","name":"Вяленое мясо","kcal":90,"p":14,"f":0,"c":12,"fib":2},{"id":"f26","name":"Кофе","kcal":150,"p":0,"f":0,"c":0,"fib":0},{"id":"f27","name":"Дабл-дабл","kcal":610,"p":34,"f":0,"c":0,"fib":0},{"id":"f28","name":"Стейк кубики","kcal":120,"p":20,"f":3,"c":1,"fib":0},{"id":"f29","name":"Мясо стик","kcal":90,"p":6,"f":6,"c":3,"fib":0},{"id":"f30","name":"Тунец, пакет","kcal":70,"p":14,"f":1,"c":2,"fib":1},{"id":"f31","name":"Мясо","kcal":270,"p":40,"f":11,"c":4,"fib":0},{"id":"f32","name":"Курица 1/4 упаковки","kcal":326,"p":60,"f":10,"c":0,"fib":0}],"goals":{"kcal":1800,"p":200,"f":60,"c":120,"fib":30},"day":{"d":"2026-11-02","por":{"f1":2,"f4":1,"f5":1,"f7":2,"f16":2,"f19":1,"f20":1}},"log":[]}};
 var KEY = "sila-app-v2";
 var LB = 2.20462;
-var VERSION = "1.8.1";
+var VERSION = "1.9.0";
 
 /* ============================== state ============================== */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1111,6 +1115,20 @@ function migrate() {
       if (!has("calf")) dA.items.push({ ex: "calf", sets: 2, lo: 12, hi: 20, rpeLo: 7, rpeHi: 8, rest: 90, group: g });
     }
     S.mig.legs1 = true;
+  }
+  if (!S.mig.pullup1) {
+    // pull-ups (bodyweight): replace the lat pulldown in day B; invited users keep their own program
+    if (!S.ex.pullup) S.ex.pullup = { id: "pullup", name: "Подтягивания", kind: "body", stepLb: 5, stepKg: 2.5, iso: false, elbow: true, mus: { back: 1, biceps: 0.5 }, load: { type: "none", base: 0 }, def: { sets: 4, lo: 4, hi: 10, rest: 150 },
+      note: "Строго: из полного виса, подбородок над перекладиной, спуск 2–3 с, без раскачки. Хват нейтральный, если есть, иначе прямой на ширине плеч. Перед карточкой разминка на верхней тяге: 110×10 → 210×5. Без отказа. Боль с внутренней стороны локтя выше 2/10 — стоп, доделай верхней тягой 300 × 8." };
+    var invited = false; try { invited = window.SilaWeb && window.SilaWeb._cfg().role === "user"; } catch (e) {}
+    var dB = null; S.days.forEach(function (d) { if (d.id === "B") dB = d; });
+    if (!invited && dB && !dB.items.some(function (it) { return it.ex === "pullup"; })) {
+      var pu = { ex: "pullup", sets: 4, lo: 4, hi: 10, rpeLo: 8, rpeHi: 8.5, rest: 150, warm: 1 }, kB = -1;
+      dB.items.forEach(function (it, ii) { if (kB < 0 && it.ex === "pulldown") kB = ii; });
+      if (kB >= 0) dB.items[kB] = pu; else dB.items.unshift(pu);
+      S.mig.pullupDayB = true;
+    }
+    S.mig.pullup1 = true;
   }
   if (!S.mig.pulldownPlates && S.ex.pulldown) { if (!S.ex.pulldown.load || S.ex.pulldown.load.type === "none") S.ex.pulldown.load = { type: "plates", base: 0, sides: 2 }; S.mig.pulldownPlates = true; }
   S.nutr = Object.assign({ cutStart: "2026-08-05", maint: 2400, brk: null, breaks: [] }, S.nutr || {});
@@ -1193,9 +1211,9 @@ function sortedWorkouts() { return S.workouts.slice().sort(function (a, b) { ret
 function sessionsOf(exId) {
   var out = [];
   sortedWorkouts().forEach(function (w) {
-    var sets = [], note = "", cfg = null;
-    w.ex.forEach(function (e) { if (e.e === exId) { sets = sets.concat(e.s); if (e.n) note = e.n; if (e.cfg) cfg = e.cfg; } });
-    if (sets.length) out.push({ w: w, s: sets, n: note, cfg: cfg });
+    var sets = [], note = "", cfg = null, bw = null;
+    w.ex.forEach(function (e) { if (e.e === exId) { sets = sets.concat(e.s); if (e.n) note = e.n; if (e.cfg) cfg = e.cfg; if (e.bw > 0) bw = e.bw; } });
+    if (sets.length) out.push({ w: w, s: sets, n: note, cfg: cfg, bw: bw });
   });
   return out;
 }
@@ -1222,6 +1240,144 @@ function allTimeBest(exId, exceptWid) {
   return b;
 }
 function fmtSet(s, withRpe) { return fw(s[0]) + "×" + s[1] + (withRpe !== false && s[2] != null ? " @" + num(s[2], 1) : ""); }
+/* ============================== bodyweight exercises (kind "body": pull-ups) ============================== */
+// A set keeps the total load (body weight + added − assistance), so 1RM, records and charts stay comparable.
+// The card and the log show only the added part: «СВ» = own weight, «+10» = on the belt, «−30» = band or assisted machine.
+function isBody(id) { return EX(id).kind === "body"; }
+function bodyLbNow() {
+  // newest of «Прогресс → Вес тела» and the body weight typed into a bodyweight exercise at a workout
+  var best = null;
+  S.body.forEach(function (b) { if (b.kg > 0 && (!best || b.d > best.d)) best = { d: b.d, lb: b.kg * LB, src: "body" }; });
+  S.workouts.forEach(function (w) { w.ex.forEach(function (e) { if (e.bw > 0 && (!best || w.d > best.d)) best = { d: w.d, lb: e.bw, src: "wo" }; }); });
+  return best;
+}
+function kgOf(lb) { return num(lb / LB, 1); }
+function fmtAdd(d) { if (d == null || !isFinite(d)) return "—"; if (Math.abs(toU(d)) < 0.05) return "СВ"; return (d > 0 ? "+" : "−") + fw(Math.abs(d)); }
+function fmtAddU(d) { var t = fmtAdd(d); return t === "СВ" || t === "—" ? t : t + " " + uN(); }
+function fmtSetB(s, bw, withRpe) { return bw > 0 ? fmtAdd(s[0] - bw) + "×" + s[1] + (withRpe !== false && s[2] != null ? " @" + num(s[2], 1) : "") : fmtSet(s, withRpe); }
+function withAdd(e) { return isBody(e.e) && e.bw > 0 ? e.s.map(function (s) { return [s[0], s[1], s[2], s[3], s[0] - e.bw]; }) : e.s; }
+function wKey(s) { return s[4] != null ? "a" + Math.round(s[4] * 10) / 10 : s[0]; }
+function wIn(x, s) {   // what the weight box of a set shows
+  if (EX(x.e).kind !== "body") return s.w != null ? fw(s.w) : "";
+  if (!(x.bw > 0) || s.w == null) return "";
+  var a = s.w - x.bw, v = x.asst ? -a : a;
+  return Math.abs(toU(v)) < 0.05 ? "" : fw(v);
+}
+// a past session in added-weight terms: the most used added weight and the working sets done at it
+function bodyLast(prev, bw) {
+  var pbw = prev.bw || bw; if (!(pbw > 0)) return null;
+  var ws = work(prev.s).filter(function (s) { return s[3] === 0; }); if (!ws.length) return null;
+  var adds = ws.map(function (s) { return Math.round((s[0] - pbw) * 10) / 10; });
+  var a0 = modeWeight(adds.map(function (a) { return [a]; }));
+  return { bw: pbw, add: a0, at: ws.filter(function (s, i) { return adds[i] === a0; }), ws: ws };
+}
+function bodyPlan(item, dayId) {
+  var ex = EX(item.ex), st = stepLb(ex), B = bodyLbNow(), bw = B ? B.lb : null;
+  var anyL = sessionsOf(item.ex)[0] || null, prev = lastSame(item.ex, dayId) || anyL, rm = rmNow(item.ex);
+  var rmv = ex.rmo && (!rm || ex.rmo.d >= rm.d) ? ex.rmo.v : rm ? rm.v : null;
+  var nx = ex.nextW && (!anyL || ex.nextW.d >= anyL.w.d) ? ex.nextW : null;
+  var out = { body: true, bw: bw, bwSrc: B ? B.src : null, bwD: B ? B.d : null, sets: [], rec: null, prev: prev ? { d: prev.w.d, day: prev.w.day, s: prev.s, n: prev.n, bw: prev.bw } : null };
+  var add = 0, targets = null, rec = null, test = false, last = prev ? bodyLast(prev, bw) : null;
+  if (nx) { add = nx.w || 0; targets = nx.r; rec = { c: "rm", t: "План Claude", x: (nx.note ? nx.note + " " : "") + fmtAddU(add) + " × " + (nx.r ? nx.r.join("/") : repRange(item.lo, item.hi)) + "." }; }
+  else if (!last) {
+    add = item.startW || 0; test = true;
+    rec = { c: "new", t: "Тест", x: "Первый раз. Подход 1 — тест: строго, из полного виса, остановись, когда в запасе 2 повтора (RPE 8). Повторы остальных подходов приложение посчитает по нему." };
+  } else {
+    var reps = last.at.map(function (s) { return s[1]; }), rpes = last.at.map(function (s) { return s[2]; });
+    var chk = (item.last10 ? rpes.slice(0, -1) : rpes).filter(function (v) { return v != null; });
+    var maxR = chk.length ? Math.max.apply(null, chk) : null, avgR = chk.length ? chk.reduce(function (a, b) { return a + b; }, 0) / chk.length : null;
+    var allTop = last.at.length >= Math.min(item.sets, last.ws.length) && reps.every(function (r) { return r >= item.hi; });
+    var lastTxt = fmtAdd(last.add) + " × " + last.at.map(function (s) { return s[1] + (s[2] != null ? "@" + num(s[2], 1) : ""); }).join(", ");
+    add = last.add;
+    if (allTop && (avgR == null || (avgR <= item.rpeHi + 0.01 && maxR <= item.rpeHi + 1)) && st > 0) {
+      add = last.add + st;
+      rec = { c: "up", t: add > 0.05 ? "+" + fw(st) + " " + uN() : "Меньше помощи", x: "Прошлый раз все подходы на " + item.hi + "+ (" + lastTxt + "). Теперь " + fmtAddU(add) + (add > 0.05 ? " на поясе" : "") + "." };
+    } else if (reps[0] < item.lo && st > 0) {
+      add = last.add - st; targets = [item.lo];
+      rec = { c: "down", t: add < -0.05 ? "Помощь" : "−" + fw(st) + " " + uN(), x: "Не добрал до " + item.lo + " (" + lastTxt + "). " + (add < -0.05 ? "Резинка или гравитрон: помощь " + fwu(-add) : "Легче: " + fmtAddU(add)) + ", цель " + repRange(item.lo, item.hi) + "." };
+    } else if (maxR != null && maxR >= item.rpeHi + 1) {
+      targets = reps.map(function (r) { return clamp(r, item.lo, item.hi); });
+      rec = { c: "warn", t: "Держи запас", x: "RPE " + num(maxR, 1) + " выше цели ≤ " + num(item.rpeHi, 1) + " (" + lastTxt + "). Те же повторы, останавливайся с запасом." };
+    } else {
+      targets = reps.map(function (r) { return Math.min(item.hi, r + 1); });
+      rec = { c: "hold", t: allTop ? "Тот же вес" : "+1 повтор", x: allTop ? "Верх диапазона взят, но RPE выше цели (" + lastTxt + "). Повтори на RPE ≤ " + num(item.rpeHi, 1) + "." : "Добавь по повтору: цель " + targets.join("/") + " (было " + lastTxt + ")." };
+    }
+  }
+  if (bw > 0 && rmv && !test) {
+    if (!targets) targets = [clamp(repsAt(rmv, bw + add, item.rpeHi), 1, item.hi)];
+    else if (!nx && last && Math.abs(bw - last.bw) >= 0.5 * LB) {
+      // body weight moved since last time: the same added weight is a different load, the reps follow the 1RM
+      var dr = repsAt(rmv, bw + add, item.rpeHi) - repsAt(rmv, last.bw + add, item.rpeHi);
+      if (dr) targets = targets.map(function (t) { return Math.max(1, t + dr); });
+      if (rec) rec.x += " Вес тела " + (bw > last.bw ? "+" : "−") + num(Math.abs(bw - last.bw) / LB, 1) + " кг с прошлого раза: " + (dr ? (dr > 0 ? "+" : "") + dr + " " + plural(Math.abs(dr), "повтор", "повтора", "повторов") + "." : "повторы те же.");
+    }
+  }
+  if (!targets && !test) targets = [item.lo];
+  if (!(bw > 0)) rec = { c: "warn", t: "Вес тела", x: "Впиши вес тела в карточке: от него считаются повторы." + (rec ? " " + rec.x : "") };
+  for (var i = 0; i < item.sets; i++) out.sets.push({ k: 0, w: bw > 0 ? bw + add : null, tr: test ? (i === 0 ? null : item.lo) : targets[Math.min(i, targets.length - 1)], lo: item.lo, hi: item.hi, trpe: test && i === 0 ? item.rpeLo : item.rpeHi, last10: item.last10 && i === item.sets - 1 });
+  out.add = add;
+  out.warm = bw > 0 && item.warm !== 0 ? [[bw + Math.min(add, 0), 3]] : [];
+  out.rec = rec;
+  return out;
+}
+function bodyDeload(item, dayId) {
+  var p = bodyPlan(item, dayId), last = p.prev ? bodyLast({ s: p.prev.s, bw: p.prev.bw }, p.bw) : null, add = last ? last.add : (p.add || 0);
+  var n = Math.max(1, Math.round(item.sets / 2));
+  p.sets = []; for (var i = 0; i < n; i++) p.sets.push({ k: 0, w: p.bw > 0 ? p.bw + add : null, tr: item.lo, lo: item.lo, hi: item.hi, trpe: 7 });
+  p.add = add;
+  p.rec = { c: "warn", t: "Разгрузка", x: "Вес прежний (" + fmtAddU(add) + "), подходов " + n + " вместо " + item.sets + ", RPE 6–7, без отказа." };
+  p.warm = p.bw > 0 && item.warm !== 0 ? [[p.bw + Math.min(add, 0), 3]] : [];
+  return p;
+}
+function bodyNext(x) { for (var k = 0; k < x.sets.length; k++) if (!x.sets[k].done && x.sets[k].k !== 1) return k; return -1; }
+// the reps of the sets ahead follow today's 1RM (a set done today, or the 1RM typed in); hist: fall back to past workouts
+function bodyRetarget(x, hist) {
+  if (!x || EX(x.e).kind !== "body") return;
+  var b = x.rm || null, ref = null;
+  if (!b) for (var k = x.sets.length - 1; k >= 0; k--) { var p = x.sets[k]; if (p.done && p.k !== 1 && p.w > 0 && p.r > 0) { ref = p; b = e1(p.w, p.r, p.rpe == null ? 10 : p.rpe); break; } }
+  if (!b && hist) { var r = rmNow(x.e); b = r ? r.v : null; }
+  if (!b) return;
+  x.sets.forEach(function (s) {
+    if (s.done || s.k === 1 || !(s.w > 0) || (s.r != null && s.r !== "")) return;
+    s.tr = Math.max(1, repsAt(b, s.w, s.trpe || x.it.rpeHi)); delete s.tr0;
+  });
+  if (ref && x.rec && x.rec.t === "Тест") {   // the test set is in: say what it showed and what comes next
+    var nq = x.sets[bodyNext(x)];
+    x.rec = { c: "rm", t: "По тесту", x: "Тест " + fmtSetB([ref.w, ref.r, ref.rpe], x.bw) + " → 1ПМ " + fwu(b) + " с весом тела." + (nq ? " Дальше " + nq.tr + " " + plural(nq.tr, "повтор", "повтора", "повторов") + " до RPE " + num(nq.trpe || x.it.rpeHi, 1) + ", без отказа." + (nq.tr < x.it.lo ? " Это меньше плана " + repRange(x.it.lo, x.it.hi) + ": возьми резинку или гравитрон." : "") : "") };
+  }
+}
+// body weight typed into the card (kg): every set keeps its added weight, the reps ahead follow the new load
+function bodySetWeight(i, kg) {
+  var x = A().ex[i]; if (!x) return;
+  if (!(kg >= 30 && kg <= 250)) { toast("Вес тела в кг, например 95.4"); return; }
+  var nb = kg * LB, ob = x.bw > 0 ? x.bw : null, rh = rmNow(x.e), rmH = rh ? rh.v : null;
+  var today0 = !x.rm && !x.sets.some(function (s) { return s.done && s.k !== 1; });
+  x.sets.forEach(function (s) {
+    var old = s.w;
+    s.w = ob && old != null ? old - ob + nb : nb + (s.k === 1 ? Math.min(x.add0 || 0, 0) : (x.add0 || 0));
+    delete s.wx;
+    if (today0 && !s.done && s.k !== 1 && ob && old != null && rmH && s.tr && (s.r == null || s.r === "")) {
+      var d = repsAt(rmH, s.w, s.trpe || x.it.rpeHi) - repsAt(rmH, old, s.trpe || x.it.rpeHi); if (d) s.tr = Math.max(1, s.tr + d);
+    }
+  });
+  x.bw = nb; x.bwSrc = "typed"; x.bwD = today();
+  if (!today0) bodyRetarget(x);
+  else if (!ob) bodyRetarget(x, true);
+}
+// switching between weight on the belt and assistance: the sets ahead start again from own weight
+function bodyMode(x, asst) {
+  if (!!x.asst === asst) return;
+  x.asst = asst;
+  x.sets.forEach(function (s) { if (!s.done && x.bw > 0) { s.w = x.bw; s.manW = false; delete s.wx; } });
+  bodyRetarget(x, true);
+}
+function bodyCfgHtml(x, i) {
+  var src = x.bwSrc === "typed" ? "вписан сегодня" : x.bwSrc === "body" ? "из «Вес тела» " + dShort(x.bwD) : x.bwSrc === "wo" ? "с тренировки " + dShort(x.bwD) : "впиши, без него повторы не посчитать";
+  return '<div class="grip-cfg"><div class="bw-line"><label for="bw-' + i + '">Вес тела</label><input id="bw-' + i + '" data-in="bw" data-i="' + i + '" inputmode="decimal" autocomplete="off" value="' + (x.bw > 0 ? kgOf(x.bw) : "") + '" placeholder="кг" aria-label="Вес тела, кг"><span class="muted">кг</span><small>' + esc(src) + "</small></div>" +
+    '<div class="gchips"><button class="chip" data-act="bwMode" data-i="' + i + '" data-v="0" aria-pressed="' + !x.asst + '">Свой вес / на поясе</button><button class="chip" data-act="bwMode" data-i="' + i + '" data-v="1" aria-pressed="' + !!x.asst + '">Помощь: резинка, гравитрон</button></div>' +
+    '<div class="note">' + (x.asst ? "В колонке «−" + uN() + "» — помощь гравитрона (для резинки впиши примерно). " : "В колонке «+" + uN() + "» — вес на поясе, пусто = свой вес. ") + "Повторы считаются от 1ПМ с весом тела и меняются вместе с ним.</div></div>";
+}
+
 function lastWorkout() { var w = sortedWorkouts(); return w[0] || null; }
 function nextDayId() {
   var lw = lastWorkout(); if (!lw) return S.order[0];
@@ -1292,6 +1448,7 @@ function deloadLine() {
   return "Идёт неделя " + Math.min(w, S.deload.every) + " из " + S.deload.every + " с " + dShort(st.base) + (st.due ? ". Пора разгрузиться." : ". Перерыв 2+ недели обнуляет счётчик.");
 }
 function deloadPlan(item, dayId) {
+  if (EX(item.ex).kind === "body") return bodyDeload(item, dayId);
   var ex = EX(item.ex), L = lastSame(item.ex, dayId), W = null;
   if (L) { var ws = work(L.s).filter(function (z) { return z[3] === 0; }); if (ws.length) W = rnd(modeWeight(ws), ex); }
   if (W == null && item.scheme === "topback" && item.top && item.top.startW) W = rnd(item.top.startW * (item.backPct || 0.9), ex);
@@ -1339,15 +1496,16 @@ function plan(item, dayId) {
   if (S.deload.active && deloadState().active) return deloadPlan(item, dayId);
   var p = planCore(item, dayId), ret = returnWeek();
   if (ret) {
-    var ex0 = EX(item.ex);
-    p.sets.forEach(function (z) { if (z.w) z.w = rndDown(z.w * 0.9, ex0); z.trpe = Math.min(z.trpe || 8, 8); z.last10 = false; });
-    p.rec = { c: "warn", t: "После перерыва", x: "Перерыв " + ret.gap + " дн.: до " + dShort(addDays(ret.from, 6)) + " веса −10%, RPE ≤ 8." + (p.rec ? " Без поправки: " + p.rec.x : "") };
-    p.warm = warmups(item, ex0, p.sets[0] && p.sets[0].w);
+    var ex0 = EX(item.ex), body = ex0.kind === "body";
+    p.sets.forEach(function (z) { if (body) { if (z.tr) z.tr = Math.max(1, Math.round(z.tr * 0.8)); } else if (z.w) z.w = rndDown(z.w * 0.9, ex0); z.trpe = Math.min(z.trpe || 8, 8); z.last10 = false; });
+    p.rec = { c: "warn", t: "После перерыва", x: "Перерыв " + ret.gap + " дн.: до " + dShort(addDays(ret.from, 6)) + (body ? " повторы −20%" : " веса −10%") + ", RPE ≤ 8." + (p.rec ? " Без поправки: " + p.rec.x : "") };
+    if (!body) p.warm = warmups(item, ex0, p.sets[0] && p.sets[0].w);
   }
   return p;
 }
 function planCore(item, dayId) {
   if (EX(item.ex).kind === "grip") return gripPlan(item, dayId);
+  if (EX(item.ex).kind === "body") return bodyPlan(item, dayId);
   var ex = EX(item.ex), st = stepLb(ex), rm = rmNow(item.ex);
   var L = lastSame(item.ex, dayId), anyL = sessionsOf(item.ex)[0] || null;
   var prev = L || anyL;
@@ -1426,6 +1584,7 @@ function buildEx(item, dayId) {
   p.sets.forEach(function (s) { sets.push({ k: s.k, w: s.w, tr: s.tr, lo: s.lo, hi: s.hi, trpe: s.trpe, r: null, rpe: null, done: false }); });
   var o = { e: item.ex, it: clone(item), sets: sets, note: "", rm: null, rec: p.rec, prev: p.prev, showNote: false };
   if (p.cfg) o.cfg = clone(p.cfg);
+  if (p.body) { o.bw = p.bw; o.bwSrc = p.bwSrc; o.bwD = p.bwD; o.add0 = p.add || 0; o.asst = (p.add || 0) < -0.05; }
   return o;
 }
 function adhocItem(exId) { var ex = EX(exId); if (ex.def) return { ex: exId, sets: ex.def.sets, lo: ex.def.lo, hi: ex.def.hi, rpeLo: 8, rpeHi: 9, rest: ex.def.rest }; return ex.iso ? { ex: exId, sets: 3, lo: 10, hi: 15, rpeLo: 8, rpeHi: 9, rest: 90 } : { ex: exId, sets: 3, lo: 8, hi: 12, rpeLo: 8, rpeHi: 9, rest: 150 }; }
@@ -1438,6 +1597,7 @@ function startWorkout(dayId) {
 function A() { return S.active; }
 function setRM(i, v) {
   var x = A().ex[i], it = x.it, ex = EX(x.e);
+  if (ex.kind === "body") { x.rm = v; x.rm0 = null; bodyRetarget(x); x.rec = { c: "rm", t: "От 1ПМ", x: "Повторы пересчитаны от 1ПМ " + fwu(v) + " (с весом тела)." }; return; }
   x.rm = v; x.rm0 = null;
   x.sets.forEach(function (s) { delete s.wx; if (!s.done && s.k !== 1) s.w = rndDown(wFor(v, s.tr || it.lo, s.trpe || it.rpeHi), ex); });
   var fw0 = null; x.sets.forEach(function (s) { if (s.k !== 1 && fw0 == null) fw0 = s.w; });
@@ -1449,6 +1609,7 @@ function setRM(i, v) {
 function scaleRM(i, v) {
   var x = A().ex[i], ex = EX(x.e), cur = x.rm || (exRM(x) || {}).v;
   if (!(cur > 0) || !(v > 0)) return false;
+  if (ex.kind === "body") { x.rm0 = x.rm0 || cur; x.rm = v; bodyRetarget(x); var db = v - x.rm0; x.rec = { c: "rm", t: "1ПМ " + (db >= 0 ? "+" : "") + fw(db), x: "Повторы пересчитаны от 1ПМ с весом тела: " + fwu(x.rm0) + " → " + fwu(v) + "." }; return true; }
   var ratio = v / cur, bar = ex.load && ex.load.type === "bar" ? (ex.load.base || 45) : 0;
   x.rm0 = x.rm0 || cur;
   x.sets.forEach(function (z) {
@@ -1504,6 +1665,7 @@ function markDone(i, j) {
     s.pr = prior > 0 && v > prior + 0.05;
   }
   if (s.k === 2) backAdjust(i);
+  if (s.k !== 1) bodyRetarget(x);
   startRest(restFor(x, s), EX(x.e).name);
   persist(); render();
 }
@@ -1516,17 +1678,20 @@ function rmBasis(x, j) {
 }
 function repHint(x, j) {
   var s = x.sets[j], ex = EX(x.e);
-  if (!s || s.done || s.k === 1 || !s.manW || !(s.w > 0) || ex.kind === "grip") return null;
+  if (!s || s.done || s.k === 1 || !(s.w > 0) || ex.kind === "grip") return null;
+  if (ex.kind === "body") { if (!s.manW && j !== bodyNext(x)) return null; }   // bodyweight: always for the next set
+  else if (!s.manW) return null;
   var b = rmBasis(x, j); if (!b || !(b.v > 0)) return null;
   var T = s.k === 2 && x.it.top ? x.it.top : x.it, rpe = s.trpe || T.rpeHi || 9, r = repsAt(b.v, s.w, rpe);
-  return { r: Math.max(r, 1), over: r === 0, cap: r >= 30, rpe: rpe, rm: b.v, src: b.src, lo: s.lo || T.lo, hi: s.hi || T.hi };
+  return { r: Math.max(r, 1), over: r === 0, cap: r >= 30, rpe: rpe, rm: b.v, src: b.src, lo: s.lo || T.lo, hi: s.hi || T.hi, body: ex.kind === "body" };
 }
 function repHintHtml(h) {
   if (!h) return "";
   var t = h.over ? "Тяжелее расчётного: даже 1 повтор выйдет тяжелее RPE " + num(h.rpe, 1)
     : "≈ " + (h.cap ? "30+" : h.r) + " " + plural(h.r, "повтор", "повтора", "повторов") + " до RPE " + num(h.rpe, 1);
-  var w = h.over ? "" : h.lo && h.r < h.lo ? " — меньше плана " + h.lo + "–" + h.hi + ", вес тяжеловат" : h.hi && h.r > h.hi ? " — больше плана " + h.lo + "–" + h.hi + ", можно тяжелее" : " — в плане " + h.lo + "–" + h.hi;
-  return t + w + ' <span style="opacity:.7">(1ПМ ' + fw(h.rm) + " " + esc(h.src) + ")</span>";
+  var lw = h.body ? ", нужна резинка или гравитрон" : ", вес тяжеловат", hw = h.body ? ", можно с весом на поясе" : ", можно тяжелее";
+  var w = h.over ? (h.body ? ": нужна резинка или гравитрон" : "") : h.lo && h.r < h.lo ? " — меньше плана " + h.lo + "–" + h.hi + lw : h.hi && h.r > h.hi ? " — больше плана " + h.lo + "–" + h.hi + hw : " — в плане " + h.lo + "–" + h.hi;
+  return t + w + ' <span style="opacity:.7">(1ПМ ' + fw(h.rm) + (h.body ? " с весом тела" : "") + " " + esc(h.src) + ")</span>";
 }
 // after the weight of an unfinished set is typed in: the reps target (placeholder, auto-filled on ✓) follows the 1RM estimate
 function repFollow(i, j) {
@@ -1537,7 +1702,7 @@ function repFollow(i, j) {
   return h;
 }
 function liveHint(x, j) {
-  var s = x.sets[j]; if (s.done || s.k === 1 || x.rm) return null;
+  var s = x.sets[j]; if (s.done || s.k === 1 || x.rm || EX(x.e).kind === "body") return null;
   var ex = EX(x.e), st = stepLb(ex); if (!(st > 0)) return null;
   var ref = null; for (var k = j - 1; k >= 0; k--) { var p = x.sets[k]; if (p.done && p.k !== 1 && p.rpe != null && p.w > 0) { ref = p; break; } }
   if (!ref) return null;
@@ -1551,7 +1716,7 @@ function finishData() {
   a.ex.forEach(function (x) {
     var best = null, bv = 0;
     x.sets.forEach(function (s) { if (s.done && s.k !== 1) { sets++; vol += (s.w || 0) * (s.r || 0); if (s.rpe >= 9.5) fails++; if (s.pr) { var v = e1(s.w, s.r, s.rpe == null ? 10 : s.rpe); if (v > bv) { bv = v; best = s; } } } });
-    if (best) prs.push(EX(x.e).name + ": " + fmtSet([best.w, best.r, best.rpe]) + " → 1ПМ " + fwu(bv));
+    if (best) prs.push(EX(x.e).name + ": " + fmtSetB([best.w, best.r, best.rpe], isBody(x.e) ? x.bw : null) + " → 1ПМ " + fwu(bv));
   });
   return { sets: sets, vol: vol, prs: prs, fails: fails, min: Math.round((Date.now() - a.t0) / 60000) };
 }
@@ -1561,7 +1726,7 @@ function liveWorkout() {
   var w = { id: a.editOf || a.id, d: a.d, day: a.day, live: true, ex: [] };
   a.ex.forEach(function (x) {
     var s = x.sets.filter(function (z) { return z.done && z.r > 0 && z.w != null; }).map(function (z) { return [Math.round(z.w * 1000) / 1000, +z.r, z.rpe == null ? null : +z.rpe, z.k]; });
-    if (s.length) w.ex.push({ e: x.e, s: s });
+    if (s.length) w.ex.push(x.bw > 0 && isBody(x.e) ? { e: x.e, s: s, bw: Math.round(x.bw * 1000) / 1000 } : { e: x.e, s: s });
   });
   return w.ex.length ? w : null;
 }
@@ -1577,7 +1742,7 @@ function saveWorkout() {
   var w = { id: a.editOf || a.id, d: a.d, day: a.day, t0: a.t0, t1: a.editOf ? a.t1 : Date.now(), ex: [] };
   a.ex.forEach(function (x) {
     var s = x.sets.filter(function (z) { return z.done && z.r > 0 && z.w != null; }).map(function (z) { return [Math.round(z.w * 1000) / 1000, +z.r, z.rpe == null ? null : +z.rpe, z.k]; });
-    if (s.length) { var e = { e: x.e, s: s }; if (x.note) e.n = x.note; if (x.cfg) e.cfg = clone(x.cfg); w.ex.push(e); var ro = EX(x.e).rmo; if (ro && !(ro.t && a.t0 && !a.editOf && ro.t > a.t0)) delete EX(x.e).rmo; if (EX(x.e).nextW) delete EX(x.e).nextW; }
+    if (s.length) { var e = { e: x.e, s: s }; if (x.bw > 0 && isBody(x.e)) e.bw = Math.round(x.bw * 1000) / 1000; if (x.note) e.n = x.note; if (x.cfg) e.cfg = clone(x.cfg); w.ex.push(e); var ro = EX(x.e).rmo; if (ro && !(ro.t && a.t0 && !a.editOf && ro.t > a.t0)) delete EX(x.e).rmo; if (EX(x.e).nextW) delete EX(x.e).nextW; }
   });
   var cd = a.cardio || {};
   if (cd.mi > 0 || cd.kcal > 0 || cd.min > 0) w.cardio = { mi: cd.mi || null, kcal: cd.kcal || null, min: cd.min || null, mph: cd.mph || null };
@@ -1658,37 +1823,38 @@ function diffRow(c, k) {
 function exStats(sets) {
   var ws = work(sets), vol = 0, reps = 0, e = 0, est = false, maxW = 0, best = null;
   ws.forEach(function (s) { vol += s[0] * s[1]; reps += s[1]; maxW = Math.max(maxW, s[0]); var v = e1(s[0], s[1], s[2] == null ? 10 : s[2]); if (v > e) { e = v; best = s; est = s[2] == null; } });
-  return { vol: vol, reps: reps, e1: e, est: est, maxW: maxW, best: best, n: ws.length, mode: modeWeight(ws) };
+  return { vol: vol, reps: reps, e1: e, est: est, maxW: maxW, best: best, n: ws.length, mode: modeWeight(ws), modeA: ws.length && ws[0][4] != null ? modeWeight(ws.map(function (s) { return [Math.round(s[4] * 10) / 10]; })) : null };
 }
 function priorOf(w) { return S.workouts.filter(function (z) { return z.id !== w.id && (z.d < w.d || (z.d === w.d && (z.t0 || 0) < (w.t0 || 0))); }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : (a.t0 || 0) - (b.t0 || 0); }); }
 function summarize(w) {
   var prior = priorOf(w), P = {};
   prior.forEach(function (z) {
-    var by = {}; z.ex.forEach(function (e) { by[e.e] = (by[e.e] || []).concat(e.s); });
+    var by = {}; z.ex.forEach(function (e) { by[e.e] = (by[e.e] || []).concat(withAdd(e)); });
     Object.keys(by).forEach(function (k) {
       var st = exStats(by[k]), p = P[k] = P[k] || { e1: 0, w: 0, vol: 0, repsAt: {}, last: null, byDay: {} };
       p.e1 = Math.max(p.e1, st.e1); p.w = Math.max(p.w, st.maxW); p.vol = Math.max(p.vol, st.vol);
-      work(by[k]).forEach(function (s) { p.repsAt[s[0]] = Math.max(p.repsAt[s[0]] || 0, s[1]); });
+      work(by[k]).forEach(function (s) { var key = wKey(s); p.repsAt[key] = Math.max(p.repsAt[key] || 0, s[1]); if (s[4] != null) p.wA = Math.max(p.wA == null ? -1e9 : p.wA, s[4]); });
       p.last = { d: z.d, st: st }; p.byDay[z.day] = p.last;
     });
   });
   var out = { ex: [], vol: 0, sets: 0, reps: 0, recs: [], rpeSum: 0, rpeN: 0, fails: 0, mus: {}, n: prior.length + 1 };
   var by2 = {}, order = [];
-  w.ex.forEach(function (e) { if (!by2[e.e]) { by2[e.e] = { s: [], n: "" }; order.push(e.e); } by2[e.e].s = by2[e.e].s.concat(e.s); if (e.n) by2[e.e].n = e.n; if (e.cfg) by2[e.e].cfg = e.cfg; });
+  w.ex.forEach(function (e) { if (!by2[e.e]) { by2[e.e] = { s: [], n: "" }; order.push(e.e); } by2[e.e].s = by2[e.e].s.concat(withAdd(e)); if (e.bw > 0 && isBody(e.e)) by2[e.e].bw = e.bw; if (e.n) by2[e.e].n = e.n; if (e.cfg) by2[e.e].cfg = e.cfg; });
   order.forEach(function (k) {
     var sets = by2[k].s, st = exStats(sets), p = P[k], ex = EX(k), badges = {}, exb = [];
     var ws = work(sets);
     if (p && ex.kind !== "grip") {
       var bi = -1, bv = 0; ws.forEach(function (s, i) { var v = e1(s[0], s[1], s[2] == null ? 10 : s[2]); if (v > bv) { bv = v; bi = i; } });
       if (bi >= 0 && bv > p.e1 + 0.05) { (badges[bi] = badges[bi] || []).push("1ПМ"); out.recs.push({ ex: k, t: "1ПМ", v: fwu(bv), was: fwu(p.e1) }); }
-      var wi = -1, wv = 0; ws.forEach(function (s, i) { if (s[0] > wv) { wv = s[0]; wi = i; } });
-      if (wi >= 0 && wv > p.w + 0.01) { (badges[wi] = badges[wi] || []).push("Вес"); out.recs.push({ ex: k, t: "Вес", v: fwu(wv), was: fwu(p.w) }); }
+      var bodyA = ws.length > 0 && ws[0][4] != null && p.wA != null;
+      var wi = -1, wv = bodyA ? -1e9 : 0; ws.forEach(function (s, i) { var v = bodyA ? s[4] : s[0]; if (v > wv) { wv = v; wi = i; } });
+      if (wi >= 0 && (bodyA ? wv > p.wA + 0.05 : wv > p.w + 0.01)) { (badges[wi] = badges[wi] || []).push("Вес"); out.recs.push({ ex: k, t: "Вес", v: bodyA ? fmtAddU(wv) : fwu(wv), was: bodyA ? fmtAddU(p.wA) : fwu(p.w) }); }
       var doneAt = {};
-      ws.forEach(function (s, i) { var prev = p.repsAt[s[0]]; if (prev && s[1] > prev && !doneAt[s[0]]) { var mx = i, mr = s[1]; ws.forEach(function (t, j) { if (t[0] === s[0] && t[1] > mr) { mr = t[1]; mx = j; } }); doneAt[s[0]] = 1; (badges[mx] = badges[mx] || []).push("Повторы"); out.recs.push({ ex: k, t: "Повторы", v: fw(s[0]) + " × " + mr, was: fw(s[0]) + " × " + prev }); } });
+      ws.forEach(function (s, i) { var key = wKey(s), prev = p.repsAt[key]; if (prev && s[1] > prev && !doneAt[key]) { var mx = i, mr = s[1]; ws.forEach(function (t, j) { if (wKey(t) === key && t[1] > mr) { mr = t[1]; mx = j; } }); doneAt[key] = 1; var wl = s[4] != null ? fmtAdd(s[4]) : fw(s[0]); (badges[mx] = badges[mx] || []).push("Повторы"); out.recs.push({ ex: k, t: "Повторы", v: wl + " × " + mr, was: wl + " × " + prev }); } });
       if (st.vol > p.vol + 0.5) { exb.push("Объём"); out.recs.push({ ex: k, t: "Объём", v: num(toU(st.vol), 0) + " " + uN(), was: num(toU(p.vol), 0) }); }
     }
     var lp = p ? (p.byDay[w.day] || p.last) : null;
-    out.ex.push({ e: k, cfg: by2[k].cfg, s: sets, n: by2[k].n, st: st, badges: badges, exb: exb, first: !p, last: lp ? lp.st : null, lastD: lp ? lp.d : null });
+    out.ex.push({ e: k, bw: by2[k].bw || null, cfg: by2[k].cfg, s: sets, n: by2[k].n, st: st, badges: badges, exb: exb, first: !p, last: lp ? lp.st : null, lastD: lp ? lp.d : null });
     out.vol += st.vol; out.sets += st.n; out.reps += st.reps;
     ws.forEach(function (s) { if (s[2] != null) { out.rpeSum += s[2]; out.rpeN++; if (s[2] >= 9.5) out.fails++; } Object.keys(ex.mus || {}).forEach(function (m) { out.mus[m] = (out.mus[m] || 0) + ex.mus[m]; }); });
   });
@@ -1704,7 +1870,7 @@ var ITEM_KEYS = ["ex", "sets", "lo", "hi", "rpeLo", "rpeHi", "rest", "last10", "
 function programExport() {
   var used = {}; S.days.forEach(function (d) { d.items.forEach(function (it) { used[it.ex] = 1; }); });
   var ex = {}; Object.keys(S.ex).forEach(function (k) { var e = S.ex[k]; if (!used[k]) return; ex[k] = { name: e.name, kind: e.kind, stepLb: e.stepLb, iso: !!e.iso, load: e.load }; });
-  return JSON.stringify({ sila: 1, _format: "Обновление для приложения «Сила»: пришли JSON с sila:1. days — дни целиком (id, name, items: ex, sets, lo, hi, rpeLo, rpeHi, rest с, last10, group, warm, startW, scheme:'topback' + top{lo,hi,rpeLo,rpeHi,startW,rest} + backPct); ex — новые или изменённые упражнения по id (name, kind, stepLb, stepKg, iso, elbow, mus{мышца:1|0.5}, load{type:none|bar|plates, base}, note); next — веса на следующую тренировку {exId:{w, top, back, r:[повторы], note}}; note — короткий текст; goals — цели питания; replace:true — заменить программу целиком (дни, которых нет в блоке, удалятся). Веса в lb.", unit: "lb", order: S.order, days: S.days.map(function (d) { return { id: d.id, name: d.name, items: d.items.map(function (it) { var o = {}; ITEM_KEYS.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); return o; }) }; }), ex: ex });
+  return JSON.stringify({ sila: 1, _format: "Обновление для приложения «Сила»: пришли JSON с sila:1. days — дни целиком (id, name, items: ex, sets, lo, hi, rpeLo, rpeHi, rest с, last10, group, warm, startW, scheme:'topback' + top{lo,hi,rpeLo,rpeHi,startW,rest} + backPct); ex — новые или изменённые упражнения по id (name, kind, stepLb, stepKg, iso, elbow, mus{мышца:1|0.5}, load{type:none|bar|plates, base}, note; kind:'body' — свой вес: вес подхода = вес тела + вес на поясе, в next w — вес на поясе, 0 = свой вес, минус = помощь); next — веса на следующую тренировку {exId:{w, top, back, r:[повторы], note}}; note — короткий текст; goals — цели питания; replace:true — заменить программу целиком (дни, которых нет в блоке, удалятся). Веса в lb.", unit: "lb", order: S.order, days: S.days.map(function (d) { return { id: d.id, name: d.name, items: d.items.map(function (it) { var o = {}; ITEM_KEYS.forEach(function (k) { if (it[k] != null) o[k] = it[k]; }); return o; }) }; }), ex: ex });
 }
 function parseImport(txt) {
   var t = String(txt || "").replace(/```(json)?/gi, "");
@@ -1795,10 +1961,12 @@ function workoutText(w) {
   w.ex.forEach(function (e) {
     t += "\n" + EX(e.e).name + "\n";
     if (e.cfg) t += "Настройка: " + cfgText(e.cfg) + "\n";
+    var bwE = isBody(e.e) && e.bw > 0 ? e.bw : null, wT = function (v) { return bwE ? fmtAddU(v - bwE) : fwu(v); };
+    if (bwE) t += "Вес тела: " + kgOf(bwE) + " кг (СВ — свой вес)\n";
     var wi = 0, si = 0;
     e.s.forEach(function (s) {
-      if (s[3] === 1) { wi++; t += "Р" + wi + ": " + fwu(s[0]) + " × " + s[1] + (s[2] != null ? " @ " + num(s[2], 1) : "") + " [Разминка]\n"; }
-      else { si++; t += "Сет " + si + ": " + fwu(s[0]) + " × " + s[1] + (s[2] != null ? " @ " + num(s[2], 1) : "") + (s[3] === 2 ? " [Топ-сет]" : "") + "\n"; }
+      if (s[3] === 1) { wi++; t += "Р" + wi + ": " + wT(s[0]) + " × " + s[1] + (s[2] != null ? " @ " + num(s[2], 1) : "") + " [Разминка]\n"; }
+      else { si++; t += "Сет " + si + ": " + wT(s[0]) + " × " + s[1] + (s[2] != null ? " @ " + num(s[2], 1) : "") + (s[3] === 2 ? " [Топ-сет]" : "") + "\n"; }
     });
     if (e.n) t += "Заметки: " + e.n + "\n";
   });
@@ -2049,6 +2217,7 @@ function viewCharts() {
 /* ============================== views: train ============================== */
 function planSummary(item, dayId) {
   var p = plan(item, dayId), s0 = p.sets[0];
+  if (p.body) return { r: p.sets.length + " × " + (s0 && s0.w && p.bw ? fmtAddU(s0.w - p.bw) : "СВ") + " × " + (s0 && s0.tr ? s0.tr : repRange(item.lo, item.hi)), rec: p.rec };
   if (p.sets.some(function (z) { return z.k === 2; })) {
     var b = p.sets[1];
     return { r: (s0.w ? fw(s0.w) : "?") + " × " + repRange(item.top.lo, item.top.hi) + " + " + item.sets + " × " + (b.w ? fw(b.w) : "?"), rec: p.rec };
@@ -2114,7 +2283,7 @@ function exCard(x, i) {
   } else if (ex.kind !== "grip") {
     var delta = rm && rm.prev ? rm.v - rm.prev : null;
     if (rm) h += '<button class="rm-step" data-act="rmStep" data-i="' + i + '" data-d="-1" aria-label="1ПМ минус ' + (S.unit === "kg" ? "0.5 кг" : "1 lb") + '">−' + (S.unit === "kg" ? "0.5" : "1") + "</button>";
-    h += '<button class="rm-btn" data-act="rmEdit" data-i="' + i + '"><span>1ПМ</span><b' + (U.tick && U.tick.k === "rm" + i ? ' class="tick-' + (U.tick.d > 0 ? "up" : "down") + '"' : "") + ">" + (rm ? fw(rm.v) : "—") + '</b><i>' + uN() + (rm ? " · " + esc(rm.src) : " · впиши") + "</i></button>";
+    h += '<button class="rm-btn" data-act="rmEdit" data-i="' + i + '"><span>1ПМ</span><b' + (U.tick && U.tick.k === "rm" + i ? ' class="tick-' + (U.tick.d > 0 ? "up" : "down") + '"' : "") + ">" + (rm ? fw(rm.v) : "—") + '</b><i>' + uN() + (ex.kind === "body" ? " с весом тела" : "") + (rm ? " · " + esc(rm.src) : " · впиши") + "</i></button>";
     if (rm) h += '<button class="rm-step" data-act="rmStep" data-i="' + i + '" data-d="1" aria-label="1ПМ плюс ' + (S.unit === "kg" ? "0.5 кг" : "1 lb") + '">+' + (S.unit === "kg" ? "0.5" : "1") + "</button>";
     if (delta != null && Math.abs(delta) >= 0.5) h += '<span class="pill ' + (delta > 0 ? "up" : "down") + '">' + (delta > 0 ? "▲ +" : "▼ ") + fw(delta) + "</span>";
     if (x.rm) h += '<button class="pill" data-act="rmReset" data-i="' + i + '">↺ к рекомендации</button>';
@@ -2123,16 +2292,17 @@ function exCard(x, i) {
   h += "</div>";
   if (x.prev) {
     var pw = work(x.prev.s);
-    h += '<div class="prev-line">Прошлый раз · ' + dShort(x.prev.d) + (x.prev.day !== A().day ? " (" + esc(dayName(x.prev.day)) + ")" : "") + ": <b>" + pw.map(function (s) { return fmtSet(s); }).join(" · ") + "</b>" + (x.prev.n ? '<br><span>Заметка: ' + esc(x.prev.n) + "</span>" : "") + "</div>";
+    h += '<div class="prev-line">Прошлый раз · ' + dShort(x.prev.d) + (x.prev.day !== A().day ? " (" + esc(dayName(x.prev.day)) + ")" : "") + ": <b>" + pw.map(function (s) { return fmtSetB(s, ex.kind === "body" ? x.prev.bw : null); }).join(" · ") + "</b>" + (x.prev.n ? '<br><span>Заметка: ' + esc(x.prev.n) + "</span>" : "") + "</div>";
   }
   if (x.rec) h += '<div class="rec"><span class="pill ' + ({ up: "up", down: "down", warn: "warn", rm: "warn", new: "hold", hold: "hold" }[x.rec.c] || "hold") + '">' + esc(x.rec.t) + "</span><span>" + esc(x.rec.x) + "</span></div>";
   var nWork = x.sets.filter(function (z) { return z.k === 0; }).length, hasTop = x.sets.some(function (z) { return z.k === 2; });
   var tgt = hasTop && it.top ? "Топ " + repRange(it.top.lo, it.top.hi) + " @" + rpeRange(it.top.rpeLo, it.top.rpeHi) + " + " + nWork + " × " + repRange(it.lo, it.hi) : nWork + " × " + repRange(it.lo, it.hi);
   h += '<div class="target"><span class="pill">' + tgt + '</span><span class="pill">RPE ' + rpeRange(it.rpeLo, it.rpeHi) + (it.last10 ? ", последний до 10" : "") + '</span><button class="pill" data-act="restSheet" data-i="' + i + '">⏱ ' + mmss(it.rest || S.set.rest) + "</button></div>";
   if (x.cfg) h += gripCfgHtml(x, i);
+  if (ex.kind === "body") h += bodyCfgHtml(x, i);
   if (ex.note) h += '<div class="note">' + esc(ex.note) + "</div>";
   h += "</div>";
-  h += '<div class="sets"><div class="set-h"><span>#</span><span>Прошлый</span><span>' + uN() + "</span><span>Повт</span><span>RPE</span><span></span></div>";
+  h += '<div class="sets"><div class="set-h"><span>#</span><span>Прошлый</span><span>' + (ex.kind === "body" ? (x.asst ? "−" : "+") + uN() : uN()) + "</span><span>Повт</span><span>RPE</span><span></span></div>";
   var pw2 = x.prev ? x.prev.s : [], pWarm = pw2.filter(function (s) { return s[3] === 1; }), pWork = pw2.filter(function (s) { return s[3] !== 1; });
   var wi = 0, si = 0, pi = 0;
   x.sets.forEach(function (s, j) {
@@ -2142,8 +2312,8 @@ function exCard(x, i) {
     var rpePh = s.k === 1 ? "—" : (s.trpe ? "≤" + num(s.trpe, 1) : "—");
     if (s.k !== 1 && s.last10) rpePh = "≤10";
     h += '<div class="set' + (s.done ? " done" : "") + (U.just === i + ":" + j ? " just" : "") + '"><button class="no ' + cls + '" data-act="setMenu" data-i="' + i + '" data-j="' + j + '" aria-label="Подход">' + lbl + "</button>" +
-      '<div class="prev">' + (pv ? fmtSet(pv) : "—") + "</div>" +
-      '<input data-in="w" data-i="' + i + '" data-j="' + j + '" inputmode="decimal" autocomplete="off" value="' + (s.w != null ? fw(s.w) : "") + '" placeholder="—" aria-label="Вес">' +
+      '<div class="prev">' + (pv ? fmtSetB(pv, ex.kind === "body" && x.prev ? x.prev.bw : null) : "—") + "</div>" +
+      '<input data-in="w" data-i="' + i + '" data-j="' + j + '" inputmode="decimal" autocomplete="off" value="' + esc(wIn(x, s)) + '" placeholder="' + (ex.kind === "body" ? (x.asst ? "0" : "СВ") : "—") + '" aria-label="' + (ex.kind === "body" ? (x.asst ? "Помощь" : "Вес на поясе") : "Вес") + '">' +
       '<input data-in="r" data-i="' + i + '" data-j="' + j + '" inputmode="numeric" autocomplete="off" value="' + (s.r != null ? s.r : "") + '" placeholder="' + (s.tr || "") + '" aria-label="Повторы">' +
       '<button class="rpe' + (s.rpe == null ? " ph" : "") + '" data-act="rpe" data-i="' + i + '" data-j="' + j + '">' + (s.rpe != null ? num(s.rpe, 1) : rpePh) + "</button>" +
       '<button class="ok" data-act="done" data-i="' + i + '" data-j="' + j + '" aria-label="Подход выполнен">' + I.check + "</button></div>";
@@ -2169,7 +2339,7 @@ function viewHistory() {
   ws.forEach(function (w) {
     var sets = 0, top = "";
     w.ex.forEach(function (e) { sets += work(e.s).length; });
-    var e0 = w.ex[0]; if (e0) { var b = work(e0.s)[0]; if (b) top = EX(e0.e).name.split(" ")[0] + " " + fmtSet(b, false); }
+    var e0 = w.ex[0]; if (e0) { var b = work(e0.s)[0]; if (b) top = EX(e0.e).name.split(" ")[0] + " " + fmtSetB(b, isBody(e0.e) ? e0.bw : null, false); }
     h += '<button class="hist-item" data-act="histOpen" data-id="' + w.id + '"><div class="t1"><span><span class="day-badge day-' + (dayOf(w.day) ? w.day : "X") + '">' + (dayOf(w.day) ? w.day : "•") + "</span>" + esc(dayName(w.day)) + '</span><span class="muted" style="font-weight:600">' + dDay(w.d) + '</span></div><div class="t2">' + w.ex.length + " упр · " + sets + " подх" + (w.t0 && w.t1 ? " · " + Math.round((w.t1 - w.t0) / 60000) + " мин" : "") + (top ? " · " + esc(top) : "") + (w.cardio && w.cardio.mi ? " · дорожка " + num(w.cardio.mi, 2) + " mi" : "") + "</div></button>";
   });
   return h + "</section>";
@@ -2217,21 +2387,22 @@ function viewHistDetail(id) {
     if (L && ex.kind !== "grip") {
       h += '<div class="target">' + '<span class="note">к ' + dShort(x.lastD) + ":</span>" +
         '<span class="pill hold">1ПМ ' + fw(st.e1) + "</span>" + deltaPill(st.e1 - L.e1, fw, "") +
-        '<span class="pill hold">вес ' + fw(st.mode) + "</span>" + (Math.abs(st.mode - L.mode) > 0.01 ? deltaPill(st.mode - L.mode, fw, uN()) : "") +
+        (st.modeA != null ? '<span class="pill hold">вес ' + fmtAdd(st.modeA) + "</span>" + (L.modeA != null && Math.abs(st.modeA - L.modeA) > 0.05 ? deltaPill(st.modeA - L.modeA, fw, uN()) : "") : '<span class="pill hold">вес ' + fw(st.mode) + "</span>" + (Math.abs(st.mode - L.mode) > 0.01 ? deltaPill(st.mode - L.mode, fw, uN()) : "")) +
         '<span class="pill hold">объём ' + num(toU(st.vol), 0) + "</span>" + deltaPill(toU(st.vol - L.vol), function (v) { return num(v, 0); }, "") + "</div>";
     } else if (ex.kind !== "grip" && st.e1) h += '<div class="target"><span class="pill hold">1ПМ ' + fw(st.e1) + (st.est ? "*" : "") + '</span><span class="pill hold">объём ' + num(toU(st.vol), 0) + " " + uN() + "</span></div>";
     var wi = 0, si = 0, wk = -1;
     h += '<div class="sum-sets">';
     x.s.forEach(function (sv) {
       var isW = sv[3] === 1;
-      if (isW) { wi++; h += '<div class="sum-set w"><span class="no">Р' + wi + "</span><span>" + fwu(sv[0]) + " × " + sv[1] + "</span><span></span></div>"; return; }
+      if (isW) { wi++; h += '<div class="sum-set w"><span class="no">Р' + wi + "</span><span>" + (sv[4] != null ? fmtAddU(sv[4]) : fwu(sv[0])) + " × " + sv[1] + "</span><span></span></div>"; return; }
       wk++; si += sv[3] === 0 ? 1 : 0;
       var isBest = st.best === sv, b = x.badges[wk] || [];
-      h += '<div class="sum-set' + (isBest ? " best" : "") + '"><span class="no">' + (sv[3] === 2 ? "Топ" : si) + "</span><span><b>" + fwu(sv[0]) + " × " + sv[1] + "</b>" + (sv[2] != null ? ' <span class="muted">@ ' + num(sv[2], 1) + "</span>" : "") + "</span>" +
+      h += '<div class="sum-set' + (isBest ? " best" : "") + '"><span class="no">' + (sv[3] === 2 ? "Топ" : si) + "</span><span><b>" + (sv[4] != null ? fmtAddU(sv[4]) : fwu(sv[0])) + " × " + sv[1] + "</b>" + (sv[2] != null ? ' <span class="muted">@ ' + num(sv[2], 1) + "</span>" : "") + "</span>" +
         '<span class="r">' + b.map(function (t) { return '<span class="pill pr">★ ' + t + "</span>"; }).join("") + (ex.kind !== "grip" ? '<span class="muted num">' + fw(e1(sv[0], sv[1], sv[2] == null ? 10 : sv[2])) + "</span>" : "") + "</span></div>";
     });
     h += "</div>";
     if (x.cfg) h += '<div class="note">Настройка: ' + esc(cfgText(x.cfg)) + "</div>";
+    if (x.bw) h += '<div class="note">Вес тела ' + kgOf(x.bw) + " кг. 1ПМ — вместе с весом тела.</div>";
     if (x.n) h += '<div class="note">Заметка: ' + esc(x.n) + "</div>";
     h += "</section>";
   });
@@ -2306,7 +2477,7 @@ function viewExDetail(id) {
   }
   h += calcCard(id);
   h += '<section class="card"><div class="label">Последние подходы</div>';
-  sess.slice(0, 6).forEach(function (x) { h += '<div class="prev-line"><b>' + dShort(x.w.d) + "</b> · " + work(x.s).map(function (s) { return fmtSet(s); }).join(" · ") + "</div>"; });
+  sess.slice(0, 6).forEach(function (x) { h += '<div class="prev-line"><b>' + dShort(x.w.d) + "</b> · " + work(x.s).map(function (s) { return fmtSetB(s, isBody(id) ? x.bw : null); }).join(" · ") + "</div>"; });
   if (!sess.length) h += '<div class="note">Пока нет</div>';
   return h + "</section>";
 }
@@ -2346,6 +2517,7 @@ function calcCard(id) {
   if (ex.rmo) h += '<div class="note calc-src">Следующая тренировка посчитается от 1ПМ ' + fwu(ex.rmo.v) + ' <button class="pill" data-act="rmoClear" data-id="' + id + '">убрать</button></div>';
   h += "</div>";
   if (ex.iso) h += '<div class="list-row note" style="background:var(--surface2)">Изоляция: строки 1–5 только ориентир.</div>';
+  if (ex.kind === "body") { var Bw = bodyLbNow(); h += '<div class="list-row note" style="background:var(--surface2)">Вес в таблице — вместе с весом тела. Вес на поясе = число из таблицы − вес тела' + (Bw ? " (" + kgOf(Bw.lb) + " кг = " + fw(Bw.lb) + " " + uN() + ")" : "") + ".</div>"; }
   for (var r = 1; r <= 20; r++) {
     var z = r <= 5 ? "z1" : r <= 12 ? "z2" : "z3", p = pct(r), w = rm ? rm * p : null;
     var isA = A0 && A0.r === r;
@@ -2570,7 +2742,8 @@ function rpeSheet(i, j, after) {
   U.sheetCtx = { i: i, j: j, after: after };
   var vals = [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10];
   var lbl = { 10: "отказ", 9: "1 в запасе", 8: "2 в запасе", 7: "3 в запасе", 6: "4 в запасе" };
-  openSheet("<h2>RPE подхода " + (s.w ? fwu(s.w) + " × " + (s.r || s.tr) : "") + '</h2><div class="rpe-grid">' + vals.map(function (v) { return '<button data-act="rpePick" data-v="' + v + '" aria-pressed="' + (s.rpe === v) + '">' + num(v, 1) + "<small>" + (lbl[v] || "") + "</small></button>"; }).join("") +
+  var xr = A().ex[i];
+  openSheet("<h2>RPE подхода " + (s.w ? (EX(xr.e).kind === "body" && xr.bw > 0 ? fmtAddU(s.w - xr.bw) : fwu(s.w)) + " × " + (s.r || s.tr || "") : "") + '</h2><div class="rpe-grid">' + vals.map(function (v) { return '<button data-act="rpePick" data-v="' + v + '" aria-pressed="' + (s.rpe === v) + '">' + num(v, 1) + "<small>" + (lbl[v] || "") + "</small></button>"; }).join("") +
     '<button data-act="rpePick" data-v="">—<small>не знаю</small></button></div><div class="note" style="margin-top:10px">Цель: RPE ' + (s.last10 ? "до 10" : "≤ " + num(s.trpe || A().ex[i].it.rpeHi, 1)) + ". RPE 8 = осталось 2 повтора.</div>");
 }
 function restSheet(i) {
@@ -2886,12 +3059,13 @@ var ACT = {
     var c = U.sheetCtx, s = A().ex[c.i].sets[c.j];
     s.rpe = el.dataset.v === "" ? null : +el.dataset.v;
     closeSheet();
-    if (c.after) markDone(c.i, c.j); else { if (s.done && s.k !== 1 && s.w > 0) { var pr = allTimeBest(A().ex[c.i].e, A().editOf); s.pr = pr > 0 && e1(s.w, s.r, s.rpe == null ? 10 : s.rpe) > pr + 0.05; } if (s.done && s.k === 2) backAdjust(c.i); persist(); render(); }
+    if (c.after) markDone(c.i, c.j); else { if (s.done && s.k !== 1 && s.w > 0) { var pr = allTimeBest(A().ex[c.i].e, A().editOf); s.pr = pr > 0 && e1(s.w, s.r, s.rpe == null ? 10 : s.rpe) > pr + 0.05; } if (s.done && s.k === 2) backAdjust(c.i); if (s.done && s.k !== 1) bodyRetarget(A().ex[c.i]); persist(); render(); }
   },
   done: function (el) {
     var i = +el.dataset.i, j = +el.dataset.j, s = setOf(el);
     unlockAudio();
     if (s.done) { s.done = false; s.pr = false; persist(); render(); return; }
+    if (EX(A().ex[i].e).kind === "body" && !(s.w > 0)) { toast("Впиши вес тела в карточке"); return; }
     if (s.r == null || s.r === "") s.r = s.tr || null;
     if (!s.r) { toast("Впиши повторы"); return; }
     if (S.set.askRpe && s.k !== 1 && s.rpe == null) { rpeSheet(i, j, true); return; }
@@ -2913,10 +3087,12 @@ var ACT = {
   addWarm: function (el) {
     var x = A().ex[+el.dataset.i], n = 0; x.sets.forEach(function (s) { if (s.k === 1) n++; });
     var fwk = null; x.sets.forEach(function (s) { if (s.k !== 1 && fwk == null) fwk = s.w; });
-    x.sets.splice(n, 0, { k: 1, w: fwk ? rnd(fwk * 0.6, EX(x.e)) : null, tr: 8, r: null, rpe: null, done: false });
+    var bodyW = EX(x.e).kind === "body";
+    x.sets.splice(n, 0, { k: 1, w: bodyW ? (x.bw > 0 ? Math.min(x.bw, fwk || x.bw) : null) : fwk ? rnd(fwk * 0.6, EX(x.e)) : null, tr: bodyW ? 3 : 8, r: null, rpe: null, done: false });
     persist(); render();
   },
   noteToggle: function (el) { var x = A().ex[+el.dataset.i]; x.showNote = !x.showNote; render(); },
+  bwMode: function (el) { bodyMode(A().ex[+el.dataset.i], el.dataset.v === "1"); persist(); render(); },
   hintApply: function (el) { var z = setOf(el); z.w = +el.dataset.w; z.manW = false; if (z.tr0 != null) z.tr = z.tr0; persist(); render(); },
   restSheet: function (el) { restSheet(+el.dataset.i); },
   restPick: function (el) {
@@ -2948,7 +3124,7 @@ var ACT = {
     S.active = { id: w.id, editOf: w.id, d: w.d, day: w.day, t0: w.t0 || Date.now(), t1: w.t1, ex: w.ex.map(function (e) {
       var it = null; if (day) day.items.forEach(function (x) { if (x.ex === e.e && !it) it = clone(x); });
       it = it || adhocItem(e.e);
-      return { e: e.e, it: it, note: e.n || "", rm: null, rec: null, prev: null, cfg: e.cfg ? clone(e.cfg) : (EX(e.e).kind === "grip" ? cfgFromW(e.s[e.s.length - 1][0]) : undefined), sets: e.s.map(function (s) { return { k: s[3], w: s[0], r: s[1], rpe: s[2], tr: s[1], trpe: it.rpeHi, done: true }; }) };
+      return { e: e.e, it: it, note: e.n || "", rm: null, rec: null, prev: null, bw: e.bw || null, bwSrc: e.bw ? "wo" : null, bwD: w.d, asst: e.bw > 0 && e.s.some(function (s) { return s[3] !== 1 && s[0] < e.bw - 0.05; }), cfg: e.cfg ? clone(e.cfg) : (EX(e.e).kind === "grip" ? cfgFromW(e.s[e.s.length - 1][0]) : undefined), sets: e.s.map(function (s) { return { k: s[3], w: s[0], r: s[1], rpe: s[2], tr: s[1], trpe: it.rpeHi, done: true }; }) };
     }) };
     if (w.cardio) S.active.cardio = clone(w.cardio);
     U.tab = "train"; U.sub = null; persist(); render(false); window.scrollTo(0, 0);
@@ -3195,7 +3371,10 @@ document.addEventListener("input", function (ev) {
   if (k === "w" || k === "r") {
     var s = setOf(el), v = parseNum(el.value);
     if (k === "w") {
-      s.w = isFinite(v) ? fromU(v) : null; delete s.wx; s.manW = true;
+      var xb = A().ex[+el.dataset.i];
+      if (EX(xb.e).kind === "body") { if (!(xb.bw > 0)) { toast("Сначала впиши вес тела"); return; } s.w = xb.bw + (isFinite(v) ? (xb.asst ? -Math.abs(fromU(v)) : fromU(v)) : 0); }
+      else s.w = isFinite(v) ? fromU(v) : null;
+      delete s.wx; s.manW = true;
       var ii = +el.dataset.i, jj = +el.dataset.j, rh = repFollow(ii, jj), box = $("rh-" + ii + "-" + jj), ri = el.parentNode && el.parentNode.querySelector('input[data-in="r"]');
       if (box) box.innerHTML = repHintHtml(rh);
       if (ri) ri.placeholder = s.tr || "";
@@ -3210,6 +3389,7 @@ document.addEventListener("input", function (ev) {
 document.addEventListener("change", function (ev) {
   var el = ev.target, k = el.dataset && el.dataset.in;
   if (k === "por") setTimeout(function () { render(); }, 0);
+  if (k === "bw") { bodySetWeight(+el.dataset.i, parseNum(el.value)); persist(); render(); }
   if (el.id === "itScheme") { var c = U.sheetCtx; itemSheet(c.d, c.i, el.value); }
 });
 document.addEventListener("keydown", function (ev) {
@@ -3219,9 +3399,9 @@ document.addEventListener("keydown", function (ev) {
   else if (id === "calcIn") { ev.preventDefault(); ACT.calcApply({ dataset: { id: U.calcEdit.id } }); }
   else if (id === "calcRmIn") { ev.preventDefault(); ACT.calcRmApply({ dataset: { id: U.calcRmEdit } }); }
   else if (id === "plIn") { ev.preventDefault(); ACT.plGo(); }
-  else if (ev.target.dataset && (ev.target.dataset.in === "w" || ev.target.dataset.in === "r")) { ev.preventDefault(); ev.target.blur(); }
+  else if (ev.target.dataset && (ev.target.dataset.in === "w" || ev.target.dataset.in === "r" || ev.target.dataset.in === "bw")) { ev.preventDefault(); ev.target.blur(); }
 });
-document.addEventListener("focusin", function (ev) { var el = ev.target; if (el && el.tagName === "INPUT" && el.dataset && (el.dataset.in === "w" || el.dataset.in === "r" || el.dataset.in === "por")) { setTimeout(function () { try { el.select(); } catch (e) {} }, 0); } });
+document.addEventListener("focusin", function (ev) { var el = ev.target; if (el && el.tagName === "INPUT" && el.dataset && (el.dataset.in === "w" || el.dataset.in === "r" || el.dataset.in === "bw" || el.dataset.in === "por")) { setTimeout(function () { try { el.select(); } catch (e) {} }, 0); } });
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { renderTimer(); } });
 
 setInterval(function () {
@@ -3229,6 +3409,15 @@ setInterval(function () {
   var t = $("woTime"); if (t && S.active && !S.active.editOf) t.textContent = mmss((Date.now() - S.active.t0) / 1000);
 }, 500);
 
+(function () {
+  if (!S.mig.pullupDayB || S.mig.pullupLive) return;
+  S.mig.pullupLive = true;
+  var a = S.active, dB = dayOf("B"), it = dB ? dB.items.filter(function (z) { return z.ex === "pullup"; })[0] : null;
+  if (a && !a.editOf && a.day === "B" && it && !a.ex.some(function (x) { return x.e === "pullup"; })) {
+    a.ex.forEach(function (x, i) { if (x.e === "pulldown" && x.fromT && !x.sets.some(function (s) { return s.done; })) { var nx = buildEx(it, "B"); nx.fromT = true; a.ex[i] = nx; } });
+  }
+  persist();
+})();
 window.__S = function () { return S; };
 window.__ui = { openSheet: openSheet, closeSheet: closeSheet, toast: toast, render: render, valid: valid, today: today, dShort: dShort, version: VERSION, esc: esc,
   getS: function () { return S; }, setS: function (o) { S = o; migrate(); persist(); render(false); },
