@@ -9,14 +9,74 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Сила">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#eceef3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f6">
+<script>
+(function () {
+  var os = matchMedia("(prefers-color-scheme: dark)"), mode = "auto";
+  try { mode = localStorage.getItem("sila-appearance") || "auto"; } catch (_) {}
+  function paint() {
+    var dark = mode === "dark" || (mode === "auto" && os.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.appearance = mode;
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0d10" : "#f2f4f6";
+  }
+  window.setSilaAppearance = function (value) {
+    mode = value;
+    try { localStorage.setItem("sila-appearance", value); } catch (_) {}
+    paint();
+  };
+  if (os.addEventListener) os.addEventListener("change", paint);
+  else os.addListener(paint);
+  paint();
+})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>/*@STYLE@*/</style>
 </head>
 <body>
+<!-- Local, scalable artwork. The plates are built from the same turned profile. -->
+<template id="weight-art">
+<svg class="weight-art" viewBox="0 0 240 212" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#bdc5cc"/><stop offset=".03" stop-color="#555e67"/><stop offset=".09" stop-color="#353b43"/>
+      <stop offset=".19" stop-color="#737e8b"/><stop offset=".25" stop-color="#454b55"/><stop offset=".42" stop-color="#262a31"/>
+      <stop offset=".79" stop-color="#090b10"/><stop offset=".94" stop-color="#17191e"/><stop offset="1" stop-color="#50545a"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#727b89"/><stop offset=".16" stop-color="#f3f5f6"/><stop offset=".3" stop-color="#a7aeb4"/>
+      <stop offset=".5" stop-color="#555b65"/><stop offset=".75" stop-color="#171a20"/><stop offset=".95" stop-color="#69727e"/><stop offset="1" stop-color="#b9c3ce"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".78" y2="1">
+      <stop stop-color="#777f85"/><stop offset=".27" stop-color="#363a40"/><stop offset=".66" stop-color="#16191f"/><stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <pattern id="knurl" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#07090c" opacity=".55" stroke-width=".8"/></pattern>
+    <g id="disc">
+      <path d="M0 -59H19V59H0A29 59 0 0 1 0 -59Z" fill="url(#rim)" stroke="#07080b" stroke-width="1.2"/>
+      <ellipse cx="19" rx="29" ry="59" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+      <ellipse cx="19" rx="26" ry="54" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+    </g>
+    <g id="cuff"><path d="M0 -19H12V19H0A9 19 0 0 1 0 -19" fill="url(#steel)"/><ellipse cx="12" rx="9" ry="19" fill="url(#rim)"/></g>
+  </defs>
+  <g transform="translate(119 105) rotate(31)">
+    <use href="#disc" transform="translate(-95) scale(.9)"/><use href="#disc" transform="translate(-74) scale(.94)"/>
+    <use href="#disc" transform="translate(-54) scale(.94)"/><ellipse cx="-36" rx="21" ry="44" fill="#14161b" stroke="var(--volt)" stroke-width="1.5"/>
+    <use href="#cuff" x="-36"/>
+    <rect x="-24" y="-13" width="85" height="26" rx="2" fill="url(#steel)"/>
+    <rect x="-14" y="-13" width="54" height="26" fill="url(#knurl)"/>
+    <use href="#cuff" x="40"/>
+    <use href="#disc" x="47"/><use href="#disc" x="69"/><use href="#disc" x="91"/>
+    <g transform="translate(110 0) scale(.49 1)">
+      <circle r="48" fill="url(#face)" stroke="var(--volt)" stroke-width="2.3"/>
+      <circle r="41" fill="#171a1d" stroke="#080a0e" stroke-width="2"/>
+      <circle r="36" fill="none" stroke="#696f75" stroke-dasharray="1 4"/>
+      <path d="M-25 13L-14 -13H-3L-14 13ZM-9 13L2 -13H13L2 13ZM7 13L18 -13H29L18 13Z" fill="var(--volt)"/>
+    </g>
+  </g>
+</svg>
+</template>
 <main id="app"></main>
 <div id="timer"></div>
 <div id="nav"></div>
