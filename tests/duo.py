@@ -187,6 +187,113 @@ def test_cover(browser, base):
     print("PASS  folded Duo status area, full width controls, scrolling and unfolding")
 
 
+def test_dishes(browser, base):
+    page = browser.new_page(viewport=PHONE, is_mobile=True, has_touch=True, service_workers="block",
+                            reduced_motion="reduce")
+    page.set_default_timeout(4000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base)
+    page.wait_for_function("!!window.__ui")
+    loc = page.locator
+    loc('.tabs [data-t=food]').tap()
+
+    def ids():
+        return page.evaluate("__S().food.items.map(i=>i.id)")
+
+    def point(index):
+        box = loc("#foodList .nm").nth(index).bounding_box()
+        return (round(box["x"] + 30), round(box["y"] + box["height"]/2))
+
+    def align():
+        page.evaluate("scrollBy(0,document.querySelector('#foodList').getBoundingClientRect().top-150)")
+
+    def hold(index):
+        page.mouse.move(*point(index))
+        page.mouse.down()
+        loc(".dish-preview").wait_for()
+
+    before = ids()
+    align()
+    loc("#foodList .nm").first.tap()
+    loc("#sheet.open").wait_for()
+    loc("#sheet [data-act=closeSheet]").first.tap()
+    align()
+    hold(0)
+    page.mouse.move(*point(2))
+    page.mouse.up()
+    assert ids()[:3] == [before[1],before[2],before[0]]
+    assert not loc("#sheet.open").count()
+    page.reload()
+    page.wait_for_function("!!window.__ui")
+    assert ids()[2] == before[0]
+    align()
+    hold(2)
+    page.mouse.move(*point(0))
+    page.mouse.up()
+    assert ids() == before
+    hold(0)
+    y = page.evaluate("scrollY")
+    page.mouse.move(92, 756)
+    page.wait_for_function("y=>scrollY>y+30", arg=y)
+    page.keyboard.press("Escape")
+    page.mouse.up()
+    assert ids() == before and not loc(".dish-preview").count()
+
+    # The two chosen dishes are separated by an unselected one.
+    page.evaluate("""() => {const f=__S().food; f.day={d:__ui.today(),por:{[f.items[0].id]:1,[f.items[2].id]:2}};
+        __ui.render(false); scrollTo(0,0)}""")
+    loc('[data-act=foodMode][data-mode=selected]').tap()
+    saved = page.evaluate("__S().food.day")
+    hold(1)
+    page.mouse.move(*point(0))
+    page.mouse.up()
+    assert ids() == [before[2],before[1],before[0]] + before[3:]
+    assert page.evaluate("__S().food.day") == saved
+    loc('[data-act=foodSort]').tap()
+    align()
+    hold(0)
+    page.mouse.move(*point(1))
+    page.mouse.up()
+    assert ids()[:3] == [before[1],before[2],before[0]]
+    loc('[data-act=foodSort]').tap()
+    loc('[data-act=foodMode][data-mode=all]').tap()
+    align()
+
+    if browser.browser_type.name == "chromium":
+        # Native touch dispatch exercises the scroll/long-press arbitration.
+        client = page.context.new_cdp_session(page)
+
+        def touch(kind, pos=None):
+            points = [] if pos is None else [{"x":pos[0],"y":pos[1]}]
+            client.send("Input.dispatchTouchEvent", {"type":"touch"+kind,"touchPoints":points})
+
+        order = ids()
+        touch("Start",point(0))
+        loc(".dish-preview").wait_for()
+        touch("Move",point(2))
+        touch("End")
+        page.wait_for_timeout(150)
+        assert ids() == order[1:3]+[order[0]]+order[3:]
+        assert not loc("#sheet.open").count()
+        order = ids()
+        touch("Start",point(0))
+        loc(".dish-preview").wait_for()
+        touch("Move",point(2))
+        touch("Cancel")
+        assert ids() == order and not loc(".dish-preview").count()
+        y = page.evaluate("scrollY")
+        touch("Start",point(3))
+        touch("Move",point(2))
+        touch("Move",point(1))
+        touch("End")
+        page.wait_for_function("y=>scrollY>y+10", arg=y)
+        assert ids() == order and page.evaluate("__S().food.day") == saved
+    assert not errors, errors
+    page.context.close()
+    print("PASS  dish hold, reorder, auto-scroll, cancel, filtered slots, portions and reload")
+
+
 def test_app(browser, base, server):
     errors = []
     page = browser.new_page(viewport=PHONE, color_scheme="dark", has_touch=True,
@@ -409,6 +516,7 @@ if __name__ == "__main__":
                 with serve() as (url, server):
                     if os.getenv("SILA_BASE_HTML"):
                         test_upgrade(browser, url)
+                    test_dishes(browser, url)
                     test_cover(browser, url)
                     test_motion(browser, url)
                     test_app(browser, url, server)
