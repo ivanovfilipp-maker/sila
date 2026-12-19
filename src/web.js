@@ -354,7 +354,7 @@ function cardHtml() {
     '<div class="btns"><button class="btn" data-act="web" data-w="export">Сохранить в Файлы</button><button class="btn" data-act="web" data-w="import">Открыть файл копии</button></div>' +
     '<div class="btns"><button class="btn" data-act="copyAll">Скопировать данные</button><button class="btn" data-act="restore">Вставить текст копии</button></div></section>';
   h += '<section class="card">' + '<div class="toggle"><div><b>Не гасить экран на тренировке</b><small>Экран не выключается, пока идёт тренировка. Блокировать можно как обычно</small></div><button class="switch" role="switch" data-act="web" data-w="wake" aria-checked="' + !!cfg.wake + '" aria-label="Не гасить экран"></button></div>' +
-    '<div class="toggle"><div><b>Фон на весь экран</b><small>Убирает чёрную полосу у часов на iPhone Duo. Если экран стал выглядеть странно — выключи</small></div><button class="switch" role="switch" data-act="web" data-w="fill" aria-checked="' + !!cfg.fill + '" aria-label="Фон на весь экран"></button></div></section>';
+    '<div class="toggle"><div><b>На весь экран</b><small>На внешнем экране iPhone Duo расширяет карточки и меню под часами. Выключи, если индикаторы мешают.</small></div><button class="switch" role="switch" data-act="web" data-w="fill" aria-checked="' + !!cfg.fill + '" aria-label="На весь экран"></button></div></section>';
   return h;
 }
 function bannerHtml() {
@@ -432,7 +432,12 @@ function fitDuo() {
     var m = vpMeta(); if (!m) return; if (!VP0) VP0 = m.getAttribute("content");
     fitKey = scrKey();
     if (!cfg.fill || !(standalone() || window.__FORCE_FIT) || fitOn) return;
-    if (envRight() > 0) return;                       // the system reports the column itself: CSS handles it
+    var inset = envRight();
+    if (inset > 0) {
+      // Some versions expose the status column directly, without a viewport override.
+      if (inset >= 60 && inset <= 120) document.documentElement.classList.add("has-col");
+      return;
+    }
     var iw = window.innerWidth, ih = window.innerHeight, full = 0;
     [screen.width, screen.height].forEach(function (v) { var g = v - iw; if (g >= 60 && g <= 120) full = v; });
     if (!full) return;
@@ -451,7 +456,7 @@ function vvCheck() {
   vvT = setTimeout(function () {
     if (!fitOn || !vvBad()) return;
     fitReset(); cfg.fill = false; saveCfg();
-    try { window.scrollTo(0, window.scrollY); window.__ui.toast("Фон под часами выключен: экран съезжал"); window.__ui.render(); } catch (e) {}
+    try { window.scrollTo(0, window.scrollY); window.__ui.toast("Полноэкранный режим выключен из-за смещения страницы"); window.__ui.render(); } catch (e) {}
   }, 450);
 }
 function fitWatch() {
