@@ -4,7 +4,7 @@ var BOOT = window.__BOOT || null;
 var SEED = __SEED__;
 var KEY = "sila-app-v2";
 var LB = 2.20462;
-var VERSION = "2.0.1";
+var VERSION = "2.0.2";
 
 /* ============================== state ============================== */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
