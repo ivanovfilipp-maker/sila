@@ -770,3 +770,12 @@ html[data-theme=dark] .tabs button[aria-current=page] { color:var(--volt) }
   html.has-col .wrap:has(>.head .back)>:nth-child(-n+3):not(.head,.pane),
   html.has-col .chart-filters > *, html.has-col .chart-result .seg { margin-right:var(--sar) }
 }
+
+#foodList .nm { cursor:grab; -webkit-touch-callout:none; user-select:none }
+#foodList.holding { overflow-anchor:none; background:var(--fill) }
+#foodList.holding .food-row { transition:transform .16s var(--out); background-color:var(--card) }
+#foodList.holding .dish-source { opacity:0 }
+.food-row.dish-preview {
+  position:fixed; z-index:16; pointer-events:none; border-radius:16px;
+  background:var(--card); box-shadow:0 10px 26px #0004; outline:2px solid var(--accent);
+}

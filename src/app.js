@@ -4,7 +4,7 @@ var BOOT = window.__BOOT || null;
 var SEED = __SEED__;
 var KEY = "sila-app-v2";
 var LB = 2.20462;
-var VERSION = "2.0.2";
+var VERSION = "2.1.0";
 
 /* ============================== state ============================== */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -1825,7 +1825,7 @@ function foodListHtml() {
   if (U.foodSort) {
     var all = S.food.items;
     return all.map(function (it, i) {
-      return '<div class="food-row sort" data-key="' + it.id + '"><div class="nm"><b>' + esc(it.name) + "</b><small>" + Math.round(it.kcal) + ' ккал</small></div><div style="display:flex;gap:6px"><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="top" aria-label="В начало"' + (i === 0 ? " disabled" : "") + '>⤒</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="-1" aria-label="Выше"' + (i === 0 ? " disabled" : "") + '>↑</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="1" aria-label="Ниже"' + (i === all.length - 1 ? " disabled" : "") + ">↓</button></div></div>";
+      return '<div class="food-row sort" data-key="' + esc(it.id) + '"><div class="nm"><b>' + esc(it.name) + "</b><small>" + Math.round(it.kcal) + ' ккал</small></div><div style="display:flex;gap:6px"><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="top" aria-label="В начало"' + (i === 0 ? " disabled" : "") + '>⤒</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="-1" aria-label="Выше"' + (i === 0 ? " disabled" : "") + '>↑</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="1" aria-label="Ниже"' + (i === all.length - 1 ? " disabled" : "") + ">↓</button></div></div>";
     }).join("");
   }
   var items = S.food.items.filter(function (it) { return (!U.selectedFood || por[it.id] > 0) && (!q || it.name.toLowerCase().indexOf(q) >= 0); });
@@ -1833,13 +1833,141 @@ function foodListHtml() {
   if (!items.length) return '<div class="empty">Ничего не найдено</div>';
   return items.map(function (it) {
     var n = +(por[it.id] || 0);
-    return '<div class="food-row' + (n ? " on" : "") + '"><button class="nm" data-act="foodEdit" data-id="' + esc(it.id) + '"><b>' +
+    return '<div class="food-row' + (n ? " on" : "") + '" data-key="' + esc(it.id) + '"><button class="nm" data-act="foodEdit" data-id="' + esc(it.id) + '"><b>' +
       esc(it.name) + "</b><small>" + dishLine(it, n) + "</small></button>" +
       '<div class="stepper"><button data-act="por" data-id="' + esc(it.id) + '" data-d="-0.5" aria-label="Меньше">−</button>' +
       '<input data-in="por" data-id="' + esc(it.id) + '" inputmode="decimal" value="' + num(n, 2) + '" aria-label="Порций, ' + esc(it.name) + '">' +
       '<button data-act="por" data-id="' + esc(it.id) + '" data-d="0.5" aria-label="Больше">+</button></div></div>';
   }).join("");
 }
+// Keep the touched node in place until release (Safari tracks the original target).
+// Only the preview moves. The saved array is untouched on cancellation.
+var dishHold = null;
+function bindDishList(list) {
+  function begin(ev) {
+    if (dishHold || (ev.touches ? ev.touches.length !== 1 : ev.button !== 0)) return;
+    var name = ev.target.closest(".nm");
+    if (!name || list.children.length < 2) return;
+    var p = ev.touches ? ev.touches[0] : ev;
+    var h = dishHold = { list:list, row:name.closest(".food-row"), x:p.clientX, y:p.clientY, touch:!!ev.touches };
+    h.timer = setTimeout(function () {
+      if (!h.row.isConnected || dishHold !== h) return endDish(false);
+      var rect = h.row.getBoundingClientRect();
+      h.rows = Array.from(list.children);
+      h.from = h.to = h.rows.indexOf(h.row);
+      h.mid = h.rows.map(function (row) {
+        var r = row.getBoundingClientRect();
+        return r.top + window.scrollY + r.height / 2;
+      });
+      h.height = rect.height;
+      h.offset = h.y - rect.top;
+      h.preview = h.row.cloneNode(true);
+      h.preview.classList.add("dish-preview");
+      h.preview.setAttribute("aria-hidden", "true");
+      h.preview.inert = true;
+      h.preview.style.cssText = "left:" + rect.left + "px;width:" + rect.width + "px;top:" + rect.top + "px";
+      document.body.appendChild(h.preview);
+      list.classList.add("holding");
+      h.row.classList.add("dish-source");
+    }, 420);
+  }
+  list.addEventListener("touchstart", begin, { passive:true });
+  list.addEventListener("touchmove", moveDish, { passive:false });
+  list.addEventListener("touchend", releaseDish, { passive:false });
+  list.addEventListener("touchcancel", cancelDish);
+  list.addEventListener("mousedown", begin);
+  list.addEventListener("contextmenu", function (ev) { if (ev.target.closest(".nm")) ev.preventDefault(); });
+}
+function moveDish(ev) {
+  var h = dishHold;
+  if (!h || h.touch !== !!ev.touches) return;
+  var p = h.touch ? ev.touches[0] : ev;
+  if (!h.preview) {
+    if (Math.hypot(p.clientX - h.x, p.clientY - h.y) > 9) cancelDish();
+    return;
+  }
+  if (!ev.cancelable && h.touch) return cancelDish();
+  ev.preventDefault();
+  h.y = p.clientY;
+  if (!h.frame) h.frame = requestAnimationFrame(positionDish);
+}
+function positionDish(time) {
+  var h = dishHold;
+  if (!h || !h.preview) return;
+  h.frame = 0;
+  if (!h.row.isConnected) return cancelDish();
+  var box = h.list.getBoundingClientRect(), tabs = document.querySelector(".tabs").getBoundingClientRect();
+  var bottom = tabs.width > tabs.height ? tabs.top : window.innerHeight;
+  var speed = h.y < 90 ? -Math.min(1, (90 - h.y) / 54) : clamp((h.y - bottom + 54) / 54, 0, 1);
+  if (speed && ((speed < 0 && box.top < 0) || (speed > 0 && box.bottom > bottom))) {
+    var before = window.scrollY;
+    window.scrollBy(0, speed * Math.min(32, time - (h.time || time - 16)) * .65);
+    if (window.scrollY !== before) h.frame = requestAnimationFrame(positionDish);
+  }
+  h.time = time;
+  var top = Math.max(0, Math.min(bottom - h.height, h.y - h.offset));
+  h.preview.style.top = top + "px";
+  var center = top + window.scrollY + h.height / 2;
+  // Compare the lifted row with insertion points in the collapsed list.
+  var to = h.mid.filter(function (m, i) {
+    return i !== h.from && m + (i < h.from ? h.height / 2 : -h.height / 2) < center;
+  }).length;
+  if (to === h.to) return;
+  h.to = to;
+  h.rows.forEach(function (row, i) {
+    var shift = i < h.from && i >= to ? h.height : i > h.from && i <= to ? -h.height : 0;
+    row.style.transform = shift ? "translateY(" + shift + "px)" : "";
+  });
+}
+function cancelDish() { endDish(false); }
+function releaseDish(ev) {
+  var h = dishHold;
+  if (!h || h.touch !== !!ev.touches) return;
+  if (h.preview) {
+    ev.preventDefault();
+    if (h.frame) { cancelAnimationFrame(h.frame); positionDish(performance.now()); }
+  }
+  endDish(true);
+}
+function endDish(save) {
+  var h = dishHold;
+  if (!h) return;
+  dishHold = null;
+  clearTimeout(h.timer);
+  if (!h.preview) return;
+  cancelAnimationFrame(h.frame);
+  h.preview.remove();
+  h.list.classList.remove("holding");
+  h.row.classList.remove("dish-source");
+  h.rows.forEach(function (row) { row.style.transform = ""; });
+  // A long mouse press can still synthesize a click on the edit button.
+  if (!h.touch) {
+    var block = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+    h.list.addEventListener("click", block, true);
+    setTimeout(function () { h.list.removeEventListener("click", block, true); }, 0);
+  }
+  if (!save || h.from === h.to || !h.row.isConnected) return;
+  // Under search or "В рационе", leave hidden dishes in their existing slots.
+  var ids = new Set(h.rows.map(function (r) { return r.dataset.key; }));
+  var items = S.food.items, slots = [];
+  items.forEach(function (it, i) { if (ids.has(String(it.id))) slots.push(i); });
+  if (slots.length !== h.rows.length) return;
+  var visible = slots.map(function (i) { return items[i]; });
+  visible.splice(h.to, 0, visible.splice(h.from, 1)[0]);
+  slots.forEach(function (i, j) { items[i] = visible[j]; });
+  persist();
+  h.list.innerHTML = foodListHtml();
+}
+document.addEventListener("touchstart", function (ev) {
+  if (ev.touches.length > 1) cancelDish();
+}, { passive:true, capture:true });
+document.addEventListener("mousemove", moveDish);
+document.addEventListener("mouseup", releaseDish);
+document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cancelDish(); });
+window.addEventListener("blur", cancelDish);
+window.addEventListener("resize", cancelDish);
+document.addEventListener("visibilitychange", cancelDish);
+
 function miniFood() {
   var t = foodTotals(S.food.day.por), g = S.food.goals;
   return '<span>' + Math.round(t.kcal) + (g.kcal > 0 ? ' / ' + g.kcal : '') + ' ккал</span><span>Белок ' +
@@ -1856,13 +1984,13 @@ function viewFood() {
   var log = S.food.log.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
   h += '<section class="card flat n5"><button class="list-row" data-act="foodLog"><div class="grow"><b>Журнал по дням</b><small>' + (log.length ? log.length + " " + plural(log.length, "день", "дня", "дней") + " · последний " + dShort(log[0].d) + avgLine(log.slice(0, 7)) : "Пока нет сохранённых дней") + "</small></div>" + I.chev + "</button></section>";
   h += '</div><div class="pane">';
-  h += '<div style="display:flex;gap:8px;align-items:center">' + (U.foodSort ? '<div class="grow note" style="flex:1">⤒ — в начало списка, ↑↓ — на одну строку</div>' : '<input class="search" style="flex:1" data-in="foodQ" placeholder="Поиск блюда" value="' + esc(U.foodQ) + '" aria-label="Поиск блюда">') + '<button class="btn sm' + (U.foodSort ? " primary" : "") + '" data-act="foodSort">' + (U.foodSort ? "Готово" : "Порядок") + "</button></div>";
+  h += '<div style="display:flex;gap:8px;align-items:center">' + (U.foodSort ? '<div class="grow note" style="flex:1">Удерживай название и перетащи блюдо или нажми стрелку</div>' : '<input class="search" style="flex:1" data-in="foodQ" placeholder="Поиск блюда" value="' + esc(U.foodQ) + '" aria-label="Поиск блюда">') + '<button class="btn sm' + (U.foodSort ? " primary" : "") + '" data-act="foodSort">' + (U.foodSort ? "Готово" : "Порядок") + "</button></div>";
   if (!U.foodSort) h += '<div class="food-mode"><button data-act="foodMode" data-mode="all" aria-pressed="'+(!U.selectedFood)+'">Все блюда</button><button data-act="foodMode" data-mode="selected" aria-pressed="'+!!U.selectedFood+'">В рационе</button></div>';
   if (!U.foodSort) h += '<div class="food-units"><span>' + (U.selectedFood ? "На съеденное количество" : "На одну порцию") + '</span><button class="text-link" data-act="foodNew">＋ Блюдо</button></div>';
   h += '<button class="mini-food" data-act="sumTop" aria-label="Вернуться к сводке питания">' + miniFood() + '</button>';
   h += '<section class="card flat" id="foodList">' + foodListHtml() + "</section>";
   h += '<div class="tail">';
-  h += '<div class="note">Б — белки, Ж — жиры, У — углеводы, Кл — клетчатка. Количество порций можно вписать вручную.</div>';
+  h += '<div class="note">Б — белки, Ж — жиры, У — углеводы, Кл — клетчатка. Для переноса блюда удерживай его название. Количество порций можно вписать вручную.</div>';
   h += adviceHtml();
   h += '</div>';
   h += '</div>';
@@ -2197,6 +2325,7 @@ function tone() {
   return k < 0 ? "A" : "ABC"[k % 3];
 }
 function render(keepScroll) {
+  cancelDish();
   var y = window.scrollY, app = $("app");
   var oldMap = app.querySelector(".map-list");
   var oldMapPos = oldMap && [oldMap.scrollTop, oldMap.scrollLeft];
@@ -2212,6 +2341,7 @@ function render(keepScroll) {
   lastView = vk;
   app.className = enter ? "enter enter-" + enter : "";
   app.innerHTML = isWo ? viewActive() : '<div class="wrap">' + view() + "</div>";
+  if ($("foodList")) bindDishList($("foodList"));
   var units = app.querySelector(".food-units");
   if (nutritionObserver && units) nutritionObserver.observe(units);
   tabbar();

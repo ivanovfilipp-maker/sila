@@ -805,6 +805,15 @@ html[data-theme=dark] .tabs button[aria-current=page] { color:var(--volt) }
   html.has-col .wrap:has(>.head .back)>:nth-child(-n+3):not(.head,.pane),
   html.has-col .chart-filters > *, html.has-col .chart-result .seg { margin-right:var(--sar) }
 }
+
+#foodList .nm { cursor:grab; -webkit-touch-callout:none; user-select:none }
+#foodList.holding { overflow-anchor:none; background:var(--fill) }
+#foodList.holding .food-row { transition:transform .16s var(--out); background-color:var(--card) }
+#foodList.holding .dish-source { opacity:0 }
+.food-row.dish-preview {
+  position:fixed; z-index:16; pointer-events:none; border-radius:16px;
+  background:var(--card); box-shadow:0 10px 26px #0004; outline:2px solid var(--accent);
+}
 </style>
 </head>
 <body>
@@ -1355,7 +1364,7 @@ var BOOT = window.__BOOT || null;
 var SEED = {"v":2,"unit":"lb","formula":"epley","set":{"rest":120,"warmRest":60,"sound":true,"askRpe":true},"plates":{"lb":{"5":true,"10":true,"25":true,"35":true,"45":true,"55":false,"2.5":true},"kg":{"5":true,"10":true,"15":true,"20":true,"25":true,"2.5":true,"1.25":true}},"ex":{"bench":{"id":"bench","name":"Жим штанги лёжа","kind":"barbell","stepLb":5,"stepKg":2.5,"iso":false,"elbow":false,"mus":{"chest":1,"triceps":0.5},"note":"Жми в раме со страховочными упорами на 2–3 см ниже груди или со страховщиком.","load":{"type":"bar","base":45}},"incline":{"id":"incline","name":"Наклонный жим в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":false,"elbow":false,"mus":{"chest":1,"triceps":0.5},"note":"","load":{"type":"none","base":0}},"tricext":{"id":"tricext","name":"Разгибания из-за головы (канат)","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":true,"mus":{"triceps":1},"note":"31.10 при 100 lb щёлкал локоть без боли почти в растянутой точке. После 14.11 вернуть с 60–70 lb, опускать за 3 с, останавливаться чуть выше точки щелчка.","load":{"type":"none","base":0}},"pushdown":{"id":"pushdown","name":"Разгибания вниз (прямая рукоять)","kind":"cable","stepLb":10,"stepKg":5,"iso":true,"elbow":true,"mus":{"triceps":1},"note":"До 14.11 стоит вместо разгибаний из-за головы.","load":{"type":"none","base":0}},"preacher":{"id":"preacher","name":"Сгибания в тренажёре Скотта","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":true,"mus":{"biceps":1},"note":"Сиденье 4.","load":{"type":"none","base":0}},"hammer":{"id":"hammer","name":"Молотковые сгибания","kind":"dumbbell","stepLb":5,"stepKg":2,"iso":true,"elbow":true,"mus":{"biceps":1,"forearms":0.5},"note":"Без отказа: нагрузка на локти.","load":{"type":"none","base":0}},"lateral":{"id":"lateral","name":"Подъёмы в стороны на блоке","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"side":1},"note":"","load":{"type":"none","base":0}},"pulldown":{"id":"pulldown","name":"Верхняя тяга","kind":"machine","stepLb":10,"stepKg":5,"iso":false,"elbow":false,"mus":{"back":1,"biceps":0.5},"note":"","load":{"type":"none","base":0}},"isorow":{"id":"isorow","name":"Горизонтальная тяга Iso-Lateral","kind":"machine","stepLb":5,"stepKg":2.5,"iso":false,"elbow":false,"mus":{"back":1,"biceps":0.5,"rear":0.5},"note":"","load":{"type":"plates","base":0}},"revfly":{"id":"revfly","name":"Обратные разведения","kind":"machine","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"rear":1},"note":"Рукояти назад, грудью к спинке.","load":{"type":"none","base":0}},"pecdeck":{"id":"pecdeck","name":"Сведения в тренажёре (пек-дек)","kind":"machine","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"chest":1},"note":"Рукояти вперёд, середина груди. Пауза 1 с в сведении.","load":{"type":"none","base":0}},"revcurl":{"id":"revcurl","name":"Обратные сгибания со штангой","kind":"barbell","stepLb":5,"stepKg":2.5,"iso":true,"elbow":true,"mus":{"forearms":1,"biceps":0.5},"note":"Без отказа: нагрузка на локти.","load":{"type":"bar","base":45}},"grip":{"id":"grip","name":"Эспандер Iron Grip","kind":"grip","stepLb":0,"stepKg":0,"iso":true,"elbow":true,"mus":{"forearms":1},"note":"RPE ≤ 9.","load":{"type":"none","base":0}},"crunch":{"id":"crunch","name":"Скручивания на блоке","kind":"cable","stepLb":5,"stepKg":2.5,"iso":true,"elbow":false,"mus":{"abs":1},"note":"По желанию. Если стоять на коленях нельзя, пропусти.","load":{"type":"none","base":0}},"legext":{"id":"legext","name":"Разгибания ног в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":false,"mus":{"quads":1},"note":"","load":{"type":"none","base":0}},"calf":{"id":"calf","name":"Икры в тренажёре","kind":"machine","stepLb":10,"stepKg":5,"iso":true,"elbow":false,"mus":{"calves":1},"note":"","load":{"type":"none","base":0}}},"days":[{"id":"A","name":"Грудь","items":[{"ex":"bench","scheme":"topback","top":{"lo":3,"hi":5,"rpeLo":8,"rpeHi":8.5,"startW":215,"rest":180},"sets":3,"lo":6,"hi":8,"rpeLo":8,"rpeHi":9,"rest":150,"backPct":0.9,"warm":5},{"ex":"incline","sets":3,"lo":8,"hi":10,"rpeLo":8,"rpeHi":9,"rest":150,"warm":2},{"ex":"pushdown","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"startW":130,"warm":1},{"ex":"preacher","sets":3,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"warm":1},{"ex":"hammer","sets":3,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":105,"warm":0},{"ex":"lateral","sets":3,"lo":12,"hi":20,"rpeLo":8,"rpeHi":9,"rest":75,"last10":true,"warm":1},{"ex":"legext","sets":2,"lo":12,"hi":20,"rpeLo":7,"rpeHi":8,"rest":45,"group":"1"},{"ex":"calf","sets":2,"lo":12,"hi":20,"rpeLo":7,"rpeHi":8,"rest":90,"group":"1"}]},{"id":"B","name":"Спина","items":[{"ex":"pulldown","sets":4,"lo":8,"hi":12,"rpeLo":8,"rpeHi":9,"rest":150,"warm":3},{"ex":"isorow","sets":4,"lo":10,"hi":12,"rpeLo":8,"rpeHi":9,"rest":150,"warm":1},{"ex":"pushdown","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"startW":130,"warm":2},{"ex":"revfly","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":90,"last10":true,"startW":105,"warm":1},{"ex":"lateral","sets":3,"lo":15,"hi":20,"rpeLo":8,"rpeHi":9,"rest":75,"last10":true,"warm":0},{"ex":"grip","sets":3,"lo":15,"hi":15,"rpeLo":8,"rpeHi":9,"rest":60,"startW":84,"warm":1},{"ex":"crunch","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":8,"rest":60,"optional":true,"warm":1}]},{"id":"C","name":"Фулл бади","items":[{"ex":"bench","sets":3,"lo":10,"hi":12,"rpeLo":7.5,"rpeHi":8,"rest":150,"warm":3},{"ex":"isorow","sets":3,"lo":10,"hi":12,"rpeLo":8,"rpeHi":8,"rest":120,"warm":2},{"ex":"pulldown","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":8,"rest":120,"warm":1},{"ex":"pecdeck","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":45,"group":"1","warm":1},{"ex":"revfly","sets":3,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"group":"1","warm":1},{"ex":"lateral","sets":3,"lo":15,"hi":20,"rpeLo":8,"rpeHi":9,"rest":45,"last10":true,"group":"2","warm":1},{"ex":"preacher","sets":3,"lo":10,"hi":15,"rpeLo":8,"rpeHi":9,"rest":105,"last10":true,"group":"2","warm":1},{"ex":"revcurl","sets":2,"lo":12,"hi":15,"rpeLo":8,"rpeHi":9,"rest":90,"warm":1}]}],"order":["A","B","C"],"workouts":[],"active":null,"timer":null,"body":[],"food":{"items":[{"id":"f1","name":"Овсянка","kcal":113,"p":4,"f":2,"c":20,"fib":3},{"id":"f2","name":"Протеин","kcal":120,"p":24,"f":2,"c":3,"fib":1},{"id":"f3","name":"Салат без соуса","kcal":100,"p":16,"f":2,"c":2,"fib":2},{"id":"f4","name":"Омлет","kcal":160,"p":11,"f":8,"c":11,"fib":1},{"id":"f5","name":"Клюква сушёная 40 г","kcal":130,"p":0,"f":10,"c":6,"fib":3},{"id":"f6","name":"Томатный сок","kcal":0,"p":0,"f":0,"c":0,"fib":0},{"id":"f7","name":"Молоко","kcal":150,"p":8,"f":8,"c":13,"fib":0},{"id":"f8","name":"Банан","kcal":100,"p":1,"f":0,"c":27,"fib":3},{"id":"f9","name":"Яйцо куриное","kcal":70,"p":6,"f":5,"c":1,"fib":0},{"id":"f10","name":"Пиво","kcal":200,"p":0,"f":0,"c":0,"fib":0},{"id":"f11","name":"Фасоль, банка","kcal":455,"p":24,"f":5,"c":80,"fib":28},{"id":"f12","name":"Чипотл","kcal":650,"p":75,"f":17,"c":48,"fib":13},{"id":"f13","name":"Тунец, банка","kcal":165,"p":39,"f":1,"c":0,"fib":0},{"id":"f14","name":"Пиво 0","kcal":0,"p":0,"f":0,"c":0,"fib":0},{"id":"f15","name":"Йогурт греческий","kcal":90,"p":15,"f":0,"c":0,"fib":0},{"id":"f16","name":"Йогурт жидкий","kcal":120,"p":23,"f":2,"c":5,"fib":0},{"id":"f17","name":"Брискет 1/2","kcal":665,"p":105,"f":28,"c":6,"fib":0},{"id":"f18","name":"Колбаска","kcal":100,"p":10,"f":7,"c":0,"fib":0},{"id":"f19","name":"Протеиновый батончик","kcal":150,"p":28,"f":2,"c":11,"fib":2},{"id":"f20","name":"Ono Hawaiian","kcal":750,"p":56,"f":21,"c":83,"fib":3},{"id":"f21","name":"Milk shake бол.","kcal":250,"p":35,"f":3,"c":5,"fib":1},{"id":"f22","name":"Пиво Coors Light","kcal":100,"p":0,"f":0,"c":0,"fib":0},{"id":"f23","name":"Panda Express","kcal":720,"p":72,"f":29,"c":40,"fib":9},{"id":"f24","name":"5 перцев","kcal":35,"p":1,"f":0,"c":7,"fib":3},{"id":"f25","name":"Вяленое мясо","kcal":90,"p":14,"f":0,"c":12,"fib":2},{"id":"f26","name":"Кофе","kcal":150,"p":0,"f":0,"c":0,"fib":0},{"id":"f27","name":"Дабл-дабл","kcal":610,"p":34,"f":0,"c":0,"fib":0},{"id":"f28","name":"Стейк кубики","kcal":120,"p":20,"f":3,"c":1,"fib":0},{"id":"f29","name":"Мясо стик","kcal":90,"p":6,"f":6,"c":3,"fib":0},{"id":"f30","name":"Тунец, пакет","kcal":70,"p":14,"f":1,"c":2,"fib":1},{"id":"f31","name":"Мясо","kcal":270,"p":40,"f":11,"c":4,"fib":0},{"id":"f32","name":"Курица 1/4 упаковки","kcal":326,"p":60,"f":10,"c":0,"fib":0}],"goals":{"kcal":1800,"p":200,"f":60,"c":120,"fib":30},"day":{"d":"2026-11-02","por":{"f1":2,"f4":1,"f5":1,"f7":2,"f16":2,"f19":1,"f20":1}},"log":[]}};
 var KEY = "sila-app-v2";
 var LB = 2.20462;
-var VERSION = "2.0.2";
+var VERSION = "2.1.0";
 
 /* ============================== state ============================== */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -3176,7 +3185,7 @@ function foodListHtml() {
   if (U.foodSort) {
     var all = S.food.items;
     return all.map(function (it, i) {
-      return '<div class="food-row sort" data-key="' + it.id + '"><div class="nm"><b>' + esc(it.name) + "</b><small>" + Math.round(it.kcal) + ' ккал</small></div><div style="display:flex;gap:6px"><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="top" aria-label="В начало"' + (i === 0 ? " disabled" : "") + '>⤒</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="-1" aria-label="Выше"' + (i === 0 ? " disabled" : "") + '>↑</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="1" aria-label="Ниже"' + (i === all.length - 1 ? " disabled" : "") + ">↓</button></div></div>";
+      return '<div class="food-row sort" data-key="' + esc(it.id) + '"><div class="nm"><b>' + esc(it.name) + "</b><small>" + Math.round(it.kcal) + ' ккал</small></div><div style="display:flex;gap:6px"><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="top" aria-label="В начало"' + (i === 0 ? " disabled" : "") + '>⤒</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="-1" aria-label="Выше"' + (i === 0 ? " disabled" : "") + '>↑</button><button class="mv" data-act="foodMv" data-i="' + i + '" data-m="1" aria-label="Ниже"' + (i === all.length - 1 ? " disabled" : "") + ">↓</button></div></div>";
     }).join("");
   }
   var items = S.food.items.filter(function (it) { return (!U.selectedFood || por[it.id] > 0) && (!q || it.name.toLowerCase().indexOf(q) >= 0); });
@@ -3184,13 +3193,141 @@ function foodListHtml() {
   if (!items.length) return '<div class="empty">Ничего не найдено</div>';
   return items.map(function (it) {
     var n = +(por[it.id] || 0);
-    return '<div class="food-row' + (n ? " on" : "") + '"><button class="nm" data-act="foodEdit" data-id="' + esc(it.id) + '"><b>' +
+    return '<div class="food-row' + (n ? " on" : "") + '" data-key="' + esc(it.id) + '"><button class="nm" data-act="foodEdit" data-id="' + esc(it.id) + '"><b>' +
       esc(it.name) + "</b><small>" + dishLine(it, n) + "</small></button>" +
       '<div class="stepper"><button data-act="por" data-id="' + esc(it.id) + '" data-d="-0.5" aria-label="Меньше">−</button>' +
       '<input data-in="por" data-id="' + esc(it.id) + '" inputmode="decimal" value="' + num(n, 2) + '" aria-label="Порций, ' + esc(it.name) + '">' +
       '<button data-act="por" data-id="' + esc(it.id) + '" data-d="0.5" aria-label="Больше">+</button></div></div>';
   }).join("");
 }
+// Keep the touched node in place until release (Safari tracks the original target).
+// Only the preview moves. The saved array is untouched on cancellation.
+var dishHold = null;
+function bindDishList(list) {
+  function begin(ev) {
+    if (dishHold || (ev.touches ? ev.touches.length !== 1 : ev.button !== 0)) return;
+    var name = ev.target.closest(".nm");
+    if (!name || list.children.length < 2) return;
+    var p = ev.touches ? ev.touches[0] : ev;
+    var h = dishHold = { list:list, row:name.closest(".food-row"), x:p.clientX, y:p.clientY, touch:!!ev.touches };
+    h.timer = setTimeout(function () {
+      if (!h.row.isConnected || dishHold !== h) return endDish(false);
+      var rect = h.row.getBoundingClientRect();
+      h.rows = Array.from(list.children);
+      h.from = h.to = h.rows.indexOf(h.row);
+      h.mid = h.rows.map(function (row) {
+        var r = row.getBoundingClientRect();
+        return r.top + window.scrollY + r.height / 2;
+      });
+      h.height = rect.height;
+      h.offset = h.y - rect.top;
+      h.preview = h.row.cloneNode(true);
+      h.preview.classList.add("dish-preview");
+      h.preview.setAttribute("aria-hidden", "true");
+      h.preview.inert = true;
+      h.preview.style.cssText = "left:" + rect.left + "px;width:" + rect.width + "px;top:" + rect.top + "px";
+      document.body.appendChild(h.preview);
+      list.classList.add("holding");
+      h.row.classList.add("dish-source");
+    }, 420);
+  }
+  list.addEventListener("touchstart", begin, { passive:true });
+  list.addEventListener("touchmove", moveDish, { passive:false });
+  list.addEventListener("touchend", releaseDish, { passive:false });
+  list.addEventListener("touchcancel", cancelDish);
+  list.addEventListener("mousedown", begin);
+  list.addEventListener("contextmenu", function (ev) { if (ev.target.closest(".nm")) ev.preventDefault(); });
+}
+function moveDish(ev) {
+  var h = dishHold;
+  if (!h || h.touch !== !!ev.touches) return;
+  var p = h.touch ? ev.touches[0] : ev;
+  if (!h.preview) {
+    if (Math.hypot(p.clientX - h.x, p.clientY - h.y) > 9) cancelDish();
+    return;
+  }
+  if (!ev.cancelable && h.touch) return cancelDish();
+  ev.preventDefault();
+  h.y = p.clientY;
+  if (!h.frame) h.frame = requestAnimationFrame(positionDish);
+}
+function positionDish(time) {
+  var h = dishHold;
+  if (!h || !h.preview) return;
+  h.frame = 0;
+  if (!h.row.isConnected) return cancelDish();
+  var box = h.list.getBoundingClientRect(), tabs = document.querySelector(".tabs").getBoundingClientRect();
+  var bottom = tabs.width > tabs.height ? tabs.top : window.innerHeight;
+  var speed = h.y < 90 ? -Math.min(1, (90 - h.y) / 54) : clamp((h.y - bottom + 54) / 54, 0, 1);
+  if (speed && ((speed < 0 && box.top < 0) || (speed > 0 && box.bottom > bottom))) {
+    var before = window.scrollY;
+    window.scrollBy(0, speed * Math.min(32, time - (h.time || time - 16)) * .65);
+    if (window.scrollY !== before) h.frame = requestAnimationFrame(positionDish);
+  }
+  h.time = time;
+  var top = Math.max(0, Math.min(bottom - h.height, h.y - h.offset));
+  h.preview.style.top = top + "px";
+  var center = top + window.scrollY + h.height / 2;
+  // Compare the lifted row with insertion points in the collapsed list.
+  var to = h.mid.filter(function (m, i) {
+    return i !== h.from && m + (i < h.from ? h.height / 2 : -h.height / 2) < center;
+  }).length;
+  if (to === h.to) return;
+  h.to = to;
+  h.rows.forEach(function (row, i) {
+    var shift = i < h.from && i >= to ? h.height : i > h.from && i <= to ? -h.height : 0;
+    row.style.transform = shift ? "translateY(" + shift + "px)" : "";
+  });
+}
+function cancelDish() { endDish(false); }
+function releaseDish(ev) {
+  var h = dishHold;
+  if (!h || h.touch !== !!ev.touches) return;
+  if (h.preview) {
+    ev.preventDefault();
+    if (h.frame) { cancelAnimationFrame(h.frame); positionDish(performance.now()); }
+  }
+  endDish(true);
+}
+function endDish(save) {
+  var h = dishHold;
+  if (!h) return;
+  dishHold = null;
+  clearTimeout(h.timer);
+  if (!h.preview) return;
+  cancelAnimationFrame(h.frame);
+  h.preview.remove();
+  h.list.classList.remove("holding");
+  h.row.classList.remove("dish-source");
+  h.rows.forEach(function (row) { row.style.transform = ""; });
+  // A long mouse press can still synthesize a click on the edit button.
+  if (!h.touch) {
+    var block = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+    h.list.addEventListener("click", block, true);
+    setTimeout(function () { h.list.removeEventListener("click", block, true); }, 0);
+  }
+  if (!save || h.from === h.to || !h.row.isConnected) return;
+  // Under search or "В рационе", leave hidden dishes in their existing slots.
+  var ids = new Set(h.rows.map(function (r) { return r.dataset.key; }));
+  var items = S.food.items, slots = [];
+  items.forEach(function (it, i) { if (ids.has(String(it.id))) slots.push(i); });
+  if (slots.length !== h.rows.length) return;
+  var visible = slots.map(function (i) { return items[i]; });
+  visible.splice(h.to, 0, visible.splice(h.from, 1)[0]);
+  slots.forEach(function (i, j) { items[i] = visible[j]; });
+  persist();
+  h.list.innerHTML = foodListHtml();
+}
+document.addEventListener("touchstart", function (ev) {
+  if (ev.touches.length > 1) cancelDish();
+}, { passive:true, capture:true });
+document.addEventListener("mousemove", moveDish);
+document.addEventListener("mouseup", releaseDish);
+document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cancelDish(); });
+window.addEventListener("blur", cancelDish);
+window.addEventListener("resize", cancelDish);
+document.addEventListener("visibilitychange", cancelDish);
+
 function miniFood() {
   var t = foodTotals(S.food.day.por), g = S.food.goals;
   return '<span>' + Math.round(t.kcal) + (g.kcal > 0 ? ' / ' + g.kcal : '') + ' ккал</span><span>Белок ' +
@@ -3207,13 +3344,13 @@ function viewFood() {
   var log = S.food.log.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
   h += '<section class="card flat n5"><button class="list-row" data-act="foodLog"><div class="grow"><b>Журнал по дням</b><small>' + (log.length ? log.length + " " + plural(log.length, "день", "дня", "дней") + " · последний " + dShort(log[0].d) + avgLine(log.slice(0, 7)) : "Пока нет сохранённых дней") + "</small></div>" + I.chev + "</button></section>";
   h += '</div><div class="pane">';
-  h += '<div style="display:flex;gap:8px;align-items:center">' + (U.foodSort ? '<div class="grow note" style="flex:1">⤒ — в начало списка, ↑↓ — на одну строку</div>' : '<input class="search" style="flex:1" data-in="foodQ" placeholder="Поиск блюда" value="' + esc(U.foodQ) + '" aria-label="Поиск блюда">') + '<button class="btn sm' + (U.foodSort ? " primary" : "") + '" data-act="foodSort">' + (U.foodSort ? "Готово" : "Порядок") + "</button></div>";
+  h += '<div style="display:flex;gap:8px;align-items:center">' + (U.foodSort ? '<div class="grow note" style="flex:1">Удерживай название и перетащи блюдо или нажми стрелку</div>' : '<input class="search" style="flex:1" data-in="foodQ" placeholder="Поиск блюда" value="' + esc(U.foodQ) + '" aria-label="Поиск блюда">') + '<button class="btn sm' + (U.foodSort ? " primary" : "") + '" data-act="foodSort">' + (U.foodSort ? "Готово" : "Порядок") + "</button></div>";
   if (!U.foodSort) h += '<div class="food-mode"><button data-act="foodMode" data-mode="all" aria-pressed="'+(!U.selectedFood)+'">Все блюда</button><button data-act="foodMode" data-mode="selected" aria-pressed="'+!!U.selectedFood+'">В рационе</button></div>';
   if (!U.foodSort) h += '<div class="food-units"><span>' + (U.selectedFood ? "На съеденное количество" : "На одну порцию") + '</span><button class="text-link" data-act="foodNew">＋ Блюдо</button></div>';
   h += '<button class="mini-food" data-act="sumTop" aria-label="Вернуться к сводке питания">' + miniFood() + '</button>';
   h += '<section class="card flat" id="foodList">' + foodListHtml() + "</section>";
   h += '<div class="tail">';
-  h += '<div class="note">Б — белки, Ж — жиры, У — углеводы, Кл — клетчатка. Количество порций можно вписать вручную.</div>';
+  h += '<div class="note">Б — белки, Ж — жиры, У — углеводы, Кл — клетчатка. Для переноса блюда удерживай его название. Количество порций можно вписать вручную.</div>';
   h += adviceHtml();
   h += '</div>';
   h += '</div>';
@@ -3548,6 +3685,7 @@ function tone() {
   return k < 0 ? "A" : "ABC"[k % 3];
 }
 function render(keepScroll) {
+  cancelDish();
   var y = window.scrollY, app = $("app");
   var oldMap = app.querySelector(".map-list");
   var oldMapPos = oldMap && [oldMap.scrollTop, oldMap.scrollLeft];
@@ -3563,6 +3701,7 @@ function render(keepScroll) {
   lastView = vk;
   app.className = enter ? "enter enter-" + enter : "";
   app.innerHTML = isWo ? viewActive() : '<div class="wrap">' + view() + "</div>";
+  if ($("foodList")) bindDishList($("foodList"));
   var units = app.querySelector(".food-units");
   if (nutritionObserver && units) nutritionObserver.observe(units);
   tabbar();
