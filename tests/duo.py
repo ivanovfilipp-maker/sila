@@ -147,15 +147,7 @@ def test_cover(browser, base):
 
     def check_corner():
         assert abs(edge(".tabs") - 452) < 1
-        assert loc(".colshade").evaluate("e=>e.getBoundingClientRect().bottom") <= 236
-        blocked = page.evaluate("""() => Array.from(document.querySelectorAll('#app button, #app input, #app select'))
-            .filter(e=>{
-                let b=e.getBoundingClientRect(), x=b.x+b.width/2, y=b.y+b.height/2;
-                return b.width && x>382 && x<466 && y>0 && y<236 &&
-                    document.elementFromPoint(x,y)?.classList.contains('colshade') &&
-                    !e.closest('.map-list,.chips,.day-picker');
-            }).map(e=>e.outerHTML.slice(0,80))""")
-        assert not blocked, blocked
+        assert loc(".colshade").count() == 0
 
     for scheme in ["dark", "light"]:
         page.emulate_media(color_scheme=scheme)
@@ -165,6 +157,15 @@ def test_cover(browser, base):
         assert abs(edge(".hero") - 452) < 1 and abs(edge(".plan") - 452) < 1
         assert edge(".launch-btn") >= 434
         check_corner()
+        # Scroll the right ends of both cards through the former clock overlay.
+        for selector in [".launch-btn", ".plan-row summary"]:
+            assert loc(selector).first.evaluate("""el => {
+                window.scrollBy(0, el.getBoundingClientRect().top - 102);
+                const r = el.getBoundingClientRect();
+                const y = r.top + r.height / 2;
+                return y < 236 && el.contains(document.elementFromPoint(410, y));
+            }"""), selector
+        page.evaluate("window.scrollTo(0,0)")
         for section in ["history","progress","food","more"]:
             tab(section)
             check_corner()

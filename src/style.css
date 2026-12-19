@@ -507,8 +507,6 @@ body[data-tone=C] .hero { --volt:#7cebd3 }
 .toast { left: calc(16px + var(--sal)); right: calc(16px + var(--sar)); }
 .sheet { left: calc(8px + var(--sal)); right: calc(8px + var(--sar)); }
 .wo-head::before { right: calc(-1 * var(--sar)); }
-.colshade { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: var(--col); z-index: 50; pointer-events: none; background: #07090c; }
-html.has-col[data-theme=light] .colshade { display:block }
 
 /* ---------- wide screens: unfolded iPhone Duo in landscape ---------- */
 @media (min-width: 700px) {
@@ -751,11 +749,6 @@ html[data-theme=dark] .tabs button[aria-current=page] { color:var(--volt) }
    side insets on other devices, in landscape and when full width is off. */
 @media (min-width:400px) and (max-width:540px) and (min-height:560px) and (orientation:portrait) {
   html.has-col { --status-bottom:236px; scroll-padding-top:var(--status-bottom) }
-  html.has-col .colshade {
-    display:block; width:var(--sar); bottom:auto; height:var(--status-bottom);
-    border-bottom-left-radius:28px; background:var(--bg); pointer-events:auto;
-  }
-  html.has-col[data-theme=light] .colshade { background:#24292f; border-radius:32px; top:6px; right:6px; height:calc(var(--status-bottom) - 10px); width:calc(var(--sar) - 8px) }
   html.has-col #app { padding-right:0 }
   html.has-col .tabs { right:14px }
   html.has-col .timer { right:12px }
