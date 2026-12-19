@@ -746,3 +746,34 @@ html[data-theme=dark] .tabs button[aria-current=page] { color:var(--volt) }
   .timer .ctrls button { min-height:36px }
   .session-map { top:var(--head-size) }
 }
+
+/* Folded Duo: only the upper corner contains system controls. Keep normal
+   side insets on other devices, in landscape and when full width is off. */
+@media (min-width:400px) and (max-width:540px) and (min-height:560px) and (orientation:portrait) {
+  html.has-col { --status-bottom:236px; scroll-padding-top:var(--status-bottom) }
+  html.has-col .colshade {
+    display:block; width:var(--sar); bottom:auto; height:var(--status-bottom);
+    border-bottom-left-radius:28px; background:var(--bg); pointer-events:auto;
+  }
+  html.has-col[data-theme=light] .colshade { background:#24292f; border-radius:32px; top:6px; right:6px; height:calc(var(--status-bottom) - 10px); width:calc(var(--sar) - 8px) }
+  html.has-col #app { padding-right:0 }
+  html.has-col .tabs { right:14px }
+  html.has-col .timer { right:12px }
+  html.has-col .sheet { right:8px; max-height:calc(100% - var(--status-bottom) - 16px) }
+  html.has-col :is(.head,.day-picker,.wrap>.warnbox,.session-map,.mini-food,.cardio,.calendar) {
+    margin-right:var(--sar)
+  }
+  html.has-col .wo-head .wrap { padding-right:calc(14px + var(--sar)) }
+  html.has-col .wo-head::before { right:0 }
+  html.has-col .wo-stream .ex-title { margin-right:var(--sar) }
+  html.has-col .weight-art { right:calc(var(--sar) - 17px); top:calc(50% - 33px); width:37% }
+  html.has-col .hero-main h2 { font-size:clamp(30px,9cqi,40px); max-width:51% }
+  html.has-col .hero-main p { max-width:53% }
+  html.has-col .food-sum { margin-right:var(--sar); padding:0; gap:10px; min-height:140px }
+  html.has-col .trends :is(.row-between:first-child,.metric-tabs) { margin-right:var(--sar) }
+  html.has-col .trends .row-between { flex-wrap:wrap }
+  html.has-col .trends .seg button { padding-inline:7px }
+  html.has-col .pane:has([data-act="appearance"])>.card:nth-child(-n+2),
+  html.has-col .wrap:has(>.head .back)>:nth-child(-n+3):not(.head,.pane),
+  html.has-col .chart-filters > *, html.has-col .chart-result .seg { margin-right:var(--sar) }
+}

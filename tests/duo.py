@@ -109,6 +109,83 @@ def test_motion(browser, base):
     print("PASS  animations, reduced motion and exercise jump")
 
 
+def test_cover(browser, base):
+    # 1398 x 2034 screenshot at 3x, with a 252 physical pixel status column.
+    cover = {"width": 466, "height": 678}
+    page = browser.new_page(viewport=cover, screen=cover,
+                            is_mobile=True, has_touch=True, reduced_motion="reduce",
+                            color_scheme="dark", service_workers="block")
+    page.set_default_timeout(4500)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+    # iOS initially excludes the column. Simulate that one measurement, letting
+    # the real browser handle layout/taps in its full 466 × 678 viewport.
+    page.add_init_script("""window.__FORCE_FIT=true;
+        const original = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+        Object.defineProperty(window,'innerWidth',{configurable:true,get(){
+            if (document.querySelector('meta[name=viewport]')?.content.startsWith('width=466')) {
+                if (original) Object.defineProperty(window,'innerWidth',original);
+                else delete window.innerWidth;
+                return 466;
+            }
+            return 382;
+        }});
+        localStorage.setItem('sila-web',JSON.stringify({welcomed:true,lastExport:Date.now()}));""")
+    page.goto(base)
+    page.wait_for_selector("html.has-col")
+    assert page.evaluate("document.querySelector('meta[name=viewport]').content.includes('width=466')")
+    page.wait_for_timeout(850)
+    loc = page.locator
+
+    def tab(section):
+        loc('.tabs [data-t="' + section + '"]').tap()
+        check_layout(page)
+
+    def edge(selector):
+        return loc(selector).first.evaluate("e=>e.getBoundingClientRect().right")
+
+    def check_corner():
+        assert abs(edge(".tabs") - 452) < 1
+        assert loc(".colshade").evaluate("e=>e.getBoundingClientRect().bottom") <= 236
+        blocked = page.evaluate("""() => Array.from(document.querySelectorAll('#app button, #app input, #app select'))
+            .filter(e=>{
+                let b=e.getBoundingClientRect(), x=b.x+b.width/2, y=b.y+b.height/2;
+                return b.width && x>382 && x<466 && y>0 && y<236 &&
+                    document.elementFromPoint(x,y)?.classList.contains('colshade') &&
+                    !e.closest('.map-list,.chips,.day-picker');
+            }).map(e=>e.outerHTML.slice(0,80))""")
+        assert not blocked, blocked
+
+    for scheme in ["dark", "light"]:
+        page.emulate_media(color_scheme=scheme)
+        tab("train")
+        loc('[data-act=pickDay][data-d=B]').tap()
+        assert edge(".day-picker") <= 368.5 and edge(".date-stamp") <= 368.5
+        assert abs(edge(".hero") - 452) < 1 and abs(edge(".plan") - 452) < 1
+        assert edge(".launch-btn") >= 434
+        check_corner()
+        for section in ["history","progress","food","more"]:
+            tab(section)
+            check_corner()
+        loc('[data-act=web][data-w=fill]').scroll_into_view_if_needed()
+        assert abs(edge(".tabs") - 452) < 1
+    tab("train")
+    loc('[data-act=start][data-d=B]').tap()
+    assert edge(".session-map") <= 368.5 and abs(edge(".wo-stream") - 452) < 1
+    check_corner()
+    loc('[data-act=woMenu]').tap()
+    assert loc("#sheet").bounding_box()["y"] >= 236
+    loc('[data-act=closeSheet]').tap()
+    page.set_viewport_size(DUO)
+    page.wait_for_selector("body.wide-session")
+    page.wait_for_selector("html:not(.has-col)")
+    check_layout(page)
+    assert not errors, errors
+    page.context.close()
+    print("PASS  folded Duo status area, full width controls, scrolling and unfolding")
+
+
 def test_app(browser, base, server):
     errors = []
     page = browser.new_page(viewport=PHONE, color_scheme="dark", has_touch=True,
@@ -331,6 +408,7 @@ if __name__ == "__main__":
                 with serve() as (url, server):
                     if os.getenv("SILA_BASE_HTML"):
                         test_upgrade(browser, url)
+                    test_cover(browser, url)
                     test_motion(browser, url)
                     test_app(browser, url, server)
             finally:
